@@ -1,6 +1,5 @@
 'use client';
 
-import { BookCallButton } from '@/components/inquiry/BookCallButton';
 import { Sheet } from '@/components/sheet/Sheet';
 import { useFramed } from '@/components/mobile/MobileChrome';
 import type { ContactInfo } from '@/types/content';
@@ -20,7 +19,6 @@ export function ContactSheet({ contact }: { contact: ContactInfo }) {
           </h1>
           <div className="text-[1.05rem] leading-snug text-ink">
             <p>{contact.heading}</p>
-            <p className="mt-2">{contact.newBusinessName}</p>
             {/* Read from the contact record rather than written in, so the
                 address the page shows is the one the form answers to. */}
             {contact.email ? (
@@ -31,9 +29,6 @@ export function ContactSheet({ contact }: { contact: ContactInfo }) {
                 {contact.email}
               </a>
             ) : null}
-            <div className="mt-8">
-              <BookCallButton />
-            </div>
           </div>
         </div>
       </article>

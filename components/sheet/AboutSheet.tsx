@@ -2,17 +2,21 @@
 
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'motion/react';
+import { useState } from 'react';
 
 import { useFramed } from '@/components/mobile/MobileChrome';
 import { ServicesFaq } from '@/components/sheet/ServicesFaq';
 import { ServicesVenn } from '@/components/sheet/ServicesVenn';
 import { ServicesHands } from '@/components/sheet/ServicesHands';
 import { Sheet } from '@/components/sheet/Sheet';
+import { useMobileSpotlight } from '@/lib/chrome/useMobileSpotlight';
 import { isUnoptimizedSrc } from '@/lib/content/mediaSrc';
 import { MOTION } from '@/lib/motion/tokens';
+import { EDITORIAL_LINE } from '@/lib/type/display';
 import type {
   AboutSection,
   Faq,
+  ImageAsset,
   PortableText,
   ProcessStep,
   ServiceOffering,
@@ -20,6 +24,102 @@ import type {
 } from '@/types/content';
 
 const PROCESS_INTRO = 'From brief to delivery, with the numbers kept honest.';
+
+function TeamPortrait({
+  member,
+  cellClass,
+  mobile,
+  spotlighted,
+  index,
+  setNode,
+}: {
+  member: { name: string; role: string; portrait: ImageAsset };
+  cellClass: string;
+  mobile: boolean;
+  spotlighted: boolean;
+  index: number;
+  setNode: (index: number, node: HTMLElement | null) => void;
+}) {
+  const reduced = useReducedMotion() ?? false;
+  const [hover, setHover] = useState(false);
+  const active = mobile ? spotlighted : hover;
+
+  const copy = {
+    off: { transition: { staggerChildren: 0 } },
+    on: { transition: { staggerChildren: reduced ? 0 : 0.07 } },
+  };
+  const line = {
+    off: { y: '110%', transition: { duration: MOTION.reduced } },
+    on: {
+      y: '0%',
+      transition: {
+        duration: reduced ? MOTION.reduced : 0.55,
+        ease: MOTION.easeOut,
+      },
+    },
+  };
+  const tag = {
+    off: {
+      opacity: 0,
+      y: reduced ? 0 : 6,
+      transition: { duration: MOTION.reduced },
+    },
+    on: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: reduced ? MOTION.reduced : 0.45,
+        ease: MOTION.easeOut,
+      },
+    },
+  };
+
+  return (
+    <li
+      ref={(node) => setNode(index, node)}
+      className={`flex flex-col ${cellClass}`}
+      onPointerEnter={mobile ? undefined : () => setHover(true)}
+      onPointerLeave={mobile ? undefined : () => setHover(false)}
+      onFocus={mobile ? undefined : () => setHover(true)}
+      onBlur={mobile ? undefined : () => setHover(false)}
+    >
+      <motion.div
+        className="relative aspect-[4/5] overflow-hidden bg-paper"
+        initial={false}
+        animate={active ? 'on' : 'off'}
+      >
+        <Image
+          src={member.portrait.src}
+          alt={member.portrait.alt}
+          fill
+          sizes="(min-width: 768px) 340px, 45vw"
+          unoptimized={isUnoptimizedSrc(member.portrait.src)}
+          className="object-cover"
+        />
+        <motion.div
+          variants={copy}
+          className="absolute inset-x-0 bottom-0 flex flex-col items-start p-[clamp(0.85rem,1.8cqi,1.35rem)] text-white"
+        >
+          <span className="block overflow-hidden pt-[0.12em] pb-[0.26em]">
+            <motion.span
+              variants={line}
+              className="font-display block leading-snug"
+              style={{ fontSize: EDITORIAL_LINE }}
+            >
+              {member.name}
+            </motion.span>
+          </span>
+          <motion.span
+            variants={tag}
+            className="mt-1 block font-sans text-[0.85rem] leading-snug text-white/80"
+          >
+            {member.role}
+          </motion.span>
+        </motion.div>
+      </motion.div>
+    </li>
+  );
+}
 
 /**
  * Where each portrait sits in the five-column field.
@@ -263,6 +363,13 @@ export function AboutSheet({
   const poemPage = section.key === 'poem';
   const services = section.key === 'services';
   const framed = useFramed();
+  const {
+    mobile: teamMobile,
+    activeIndex: teamActive,
+    setNode: setTeamNode,
+  } = useMobileSpotlight(
+    section.key === 'team' ? section.teamMembers.length : 0,
+  );
 
   return (
     <Sheet
@@ -336,31 +443,15 @@ export function AboutSheet({
               {section.key === 'team' ? (
                 <ul className="grid grid-cols-1 gap-x-6 gap-y-12 @md:grid-cols-4">
                   {section.teamMembers.map((member, index) => (
-                    <li
+                    <TeamPortrait
                       key={member.name}
-                      className={`flex flex-col ${CELL[index] ?? ''}`}
-                    >
-                      {/* The portraits are shot 4:5. Held square they were
-                          cropped top and bottom — a head trimmed to fit a box
-                          it was never framed for — so the frame is the one the
-                          photograph already has. */}
-                      <div className="relative aspect-[4/5] overflow-hidden bg-paper">
-                        <Image
-                          src={member.portrait.src}
-                          alt={member.portrait.alt}
-                          fill
-                          sizes="(min-width: 768px) 340px, 45vw"
-                          unoptimized={isUnoptimizedSrc(member.portrait.src)}
-                          className="object-cover"
-                        />
-                      </div>
-                      <p className="mt-4 font-display text-lede leading-tight">
-                        {member.name}
-                      </p>
-                      <p className="mt-1 font-sans text-sm text-mute">
-                        {member.role}
-                      </p>
-                    </li>
+                      member={member}
+                      cellClass={CELL[index] ?? ''}
+                      mobile={teamMobile}
+                      spotlighted={teamActive === index}
+                      index={index}
+                      setNode={setTeamNode}
+                    />
                   ))}
                 </ul>
               ) : null}

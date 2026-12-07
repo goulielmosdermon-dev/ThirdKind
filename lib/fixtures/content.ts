@@ -98,19 +98,17 @@ function localPortrait(alt: string, file: string): ImageAsset {
   return {
     src: `/about/${file}`,
     alt,
-    // The size the files actually are. They were declared square, which was
-    // never true of any of them.
-    width: 300,
-    height: 385,
+    width: 796,
+    height: 1024,
   };
 }
 
 const TEAM_PORTRAITS: Record<string, string> = {
-  'Goulielmos Dermon': 'goulielmos-dermon.png',
-  'Gonçalo Claro Da Fonseca': 'goncalo-fonseca.png',
-  'Daria Dikalo': 'daria-dikalo.jpeg',
-  'Tejas Ewing': 'tejas-ewing.png',
-  'Carrie Penn': 'carrie-penn.png',
+  'Goulielmos Dermon': 'goulielmos-dermon.jpg',
+  'Gonçalo Claro Da Fonseca': 'goncalo-fonseca.jpg',
+  'Daria Dikalo': 'daria-dikalo.jpg',
+  'Tejas Ewing': 'tejas-ewing.jpg',
+  'Carrie Penn': 'carrie-penn.jpg',
 };
 
 function hydrateAboutSection(section: AboutSection): AboutSection {

@@ -29,11 +29,14 @@ export function FilmPlayer({
   vimeoId,
   title,
   poster,
+  className,
 }: {
   vimeoId: string;
   title: string;
   /** Shown in place of Vimeo's own thumbnail until the film first plays. */
   poster?: ImageAsset;
+  /** Defaults to a 16:9 frame. Pass a height class to fill a parent instead. */
+  className?: string;
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const playerRef = useRef<Player | null>(null);
@@ -148,7 +151,7 @@ export function FilmPlayer({
   return (
     <div
       data-surface="dark"
-      className="relative aspect-video overflow-hidden bg-black"
+      className={`relative overflow-hidden bg-black ${className ?? 'aspect-video'}`}
     >
       <iframe
         ref={iframeRef}

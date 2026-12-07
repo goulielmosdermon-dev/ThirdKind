@@ -16,7 +16,7 @@ export function HeroReel({ onOpen }: { onOpen: () => void }) {
     >
       <video
         className="absolute inset-0 h-full w-full object-cover max-md:object-[60%_center]"
-        src="/header/reel.mp4"
+        src="/header/reel.mp4?v=2"
         autoPlay
         loop
         muted

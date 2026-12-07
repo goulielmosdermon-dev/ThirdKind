@@ -13,7 +13,7 @@ const tileWidthSet = new Set<TileWidth>(TILE_WIDTHS);
 
 describe('site fixtures', () => {
   it('covers the launch catalogue', () => {
-    expect(siteContent.projects).toHaveLength(10);
+    expect(siteContent.projects).toHaveLength(11);
     expect(siteContent.articles).toHaveLength(10);
     expect(siteContent.aboutSections).toHaveLength(5);
     expect(siteContent.settings.hubs).toHaveLength(4);
@@ -82,6 +82,10 @@ describe('site fixtures', () => {
       'VFX',
     ]);
     expect(bySlug.scytales).toEqual(['Production', 'Post-Production']);
+    expect(bySlug['scytales-talent']).toEqual([
+      'Production',
+      'Post-Production',
+    ]);
     expect(bySlug['up-hellas']).toEqual([
       'Creative',
       'Production',

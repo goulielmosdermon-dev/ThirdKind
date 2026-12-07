@@ -410,6 +410,38 @@
         }
       ]
     },
+    "scytales-talent": {
+      "thumb": "/work/scytales-talent/thumb.jpg",
+      "poster": "/work/scytales-talent/header.jpg",
+      "heroVideo": "1212308055",
+      "body": [
+        "This film was created for Scytáles to hire new talent as they expand their operations. As the company grows into new markets and teams, the film introduces who they are, how they work, and the kind of people they want beside them next."
+      ],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "/work/scytales-talent/still-01.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/work/scytales-talent/still-02.jpg"
+        }
+      ],
+      "story": [
+        {
+          "type": "copy",
+          "text": "This film was created for Scytáles to hire new talent as they expand their operations. As the company grows into new markets and teams, the film introduces who they are, how they work, and the kind of people they want beside them next."
+        },
+        {
+          "type": "image",
+          "src": "/work/scytales-talent/still-01.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/work/scytales-talent/still-02.jpg"
+        }
+      ]
+    },
     "scytales": {
       "thumb": "/work/scytales/thumb.jpg",
       "poster": "/work/scytales/thumb.jpg",

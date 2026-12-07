@@ -18,6 +18,7 @@ export const PROJECT_COUNTRY: Record<string, string> = {
   scania: 'Sweden',
   scytales: 'Sweden',
   'scytales-2': 'Sweden',
+  'scytales-talent': 'Sweden',
   'up-hellas': 'Greece',
   'rap-therapy': 'UK',
   'augustine-jewels': 'UK',

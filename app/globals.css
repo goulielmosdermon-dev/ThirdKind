@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-void: color-mix(in srgb, #ffffff 70%, #f3efe6 30%);
-  --color-paper: color-mix(in srgb, #ffffff 70%, #f3efe6 30%);
+  --color-void: color-mix(in srgb, #faf9f6 95%, #fffdd0 5%);
+  --color-paper: var(--color-void);
   --color-ink: #1c1a16;
   --color-mute: #6e6860;
   --color-hairline: #d5cfc4;

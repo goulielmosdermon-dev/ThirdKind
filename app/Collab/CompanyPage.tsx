@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 
 import { SlideUp } from './SlideUp';
+import { CollabFooter } from './CollabFooter';
 import { ReferenceGallery } from './ReferenceGallery';
 import { AgTeamGrid } from './AgTeamGrid';
 import { BudgetDisclosure } from './BudgetDisclosure';
@@ -257,16 +258,7 @@ export function CompanyPage({
           unoptimized
         />
       ) : null}
-      <footer className="collab-section collab-footer">
-        <a
-          className="collab-copy"
-          href="https://thirdkindcreative.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          thirdkindcreative.com
-        </a>
-      </footer>
+      <CollabFooter />
     </SlideUp>
   );
 }

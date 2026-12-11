@@ -1,17 +1,8 @@
-import localFont from 'next/font/local';
-
 import { CollabNav } from './CollabNav';
-import './collab.css';
+import { CollabFrame } from './CollabFrame';
 
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-
-const helixa = localFont({
-  src: '../MTH/Helixa-Bold.otf',
-  weight: '700',
-  variable: '--font-collab',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'ThirdKind — Collaborations',
@@ -19,10 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function CollabLayout({ children }: { children: ReactNode }) {
-  return (
-    <div className={`collab ${helixa.variable}`}>
-      <CollabNav />
-      <main>{children}</main>
-    </div>
-  );
+  return <CollabFrame navigation={<CollabNav />}>{children}</CollabFrame>;
 }

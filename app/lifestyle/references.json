@@ -1,0 +1,338 @@
+{
+  "nutrition": {
+    "images": [
+      {
+        "src": "/lifestyle/nutrition/01.webp",
+        "alt": "Alphamega Hypermarkets — The Perfect Dish"
+      },
+      {
+        "src": "/lifestyle/nutrition/02.webp",
+        "alt": "Anthropic — The Societal Impacts of AI"
+      },
+      {
+        "src": "/lifestyle/nutrition/03.webp",
+        "alt": "Bank Pekao — Bank Pekao (2026)"
+      },
+      {
+        "src": "/lifestyle/nutrition/04.webp",
+        "alt": "Callie Carpinteri — Dirty Towel"
+      },
+      {
+        "src": "/lifestyle/nutrition/05.webp",
+        "alt": "Contraband — Summer Chase"
+      },
+      {
+        "src": "/lifestyle/nutrition/06.webp",
+        "alt": "Coway — Coway 20th Anniversary 2"
+      },
+      {
+        "src": "/lifestyle/nutrition/07.webp",
+        "alt": "Coway — Coway 20th Anniversary"
+      },
+      {
+        "src": "/lifestyle/nutrition/08.webp",
+        "alt": "David Lynch — Twin Peaks Fire Walk With Me"
+      },
+      {
+        "src": "/lifestyle/nutrition/09.webp",
+        "alt": "Deadwood — Recollection"
+      },
+      {
+        "src": "/lifestyle/nutrition/10.webp",
+        "alt": "DNI — El Mercado de mi Infancia"
+      },
+      {
+        "src": "/lifestyle/nutrition/11.webp",
+        "alt": "El Chato — Unforgettable Taste"
+      },
+      {
+        "src": "/lifestyle/nutrition/12.webp",
+        "alt": "Elle & Vire — In The Raw 2"
+      },
+      {
+        "src": "/lifestyle/nutrition/13.webp",
+        "alt": "Elle & Vire — In The Raw 3"
+      },
+      {
+        "src": "/lifestyle/nutrition/14.webp",
+        "alt": "Elle & Vire — In The Raw",
+        "video": "/lifestyle/nutrition/14.mp4"
+      },
+      {
+        "src": "/lifestyle/nutrition/15.webp",
+        "alt": "Harvest ETFs — Magic Trick"
+      },
+      {
+        "src": "/lifestyle/nutrition/16.webp",
+        "alt": "JEFFE — Undecided"
+      },
+      {
+        "src": "/lifestyle/nutrition/17.webp",
+        "alt": "KXLLSWXTCH — HAHA"
+      },
+      {
+        "src": "/lifestyle/nutrition/18.webp",
+        "alt": "LAVO — An Eternal Summer"
+      },
+      {
+        "src": "/lifestyle/nutrition/19.webp",
+        "alt": "LIDL — BEST PARENTS EVER"
+      },
+      {
+        "src": "/lifestyle/nutrition/20.webp",
+        "alt": "Lola — What Is a Tampon Made Of 2"
+      },
+      {
+        "src": "/lifestyle/nutrition/21.webp",
+        "alt": "Lola — What Is a Tampon Made Of"
+      },
+      {
+        "src": "/lifestyle/nutrition/22.webp",
+        "alt": "Madeline Leary — Mzia Leaves the Room"
+      },
+      {
+        "src": "/lifestyle/nutrition/23.webp",
+        "alt": "Matilde Vicenzi — Millefoglie"
+      },
+      {
+        "src": "/lifestyle/nutrition/24.webp",
+        "alt": "McDonald's — Nuggets",
+        "video": "/lifestyle/nutrition/24.mp4"
+      },
+      {
+        "src": "/lifestyle/nutrition/25.webp",
+        "alt": "Müller — Back to Origin"
+      },
+      {
+        "src": "/lifestyle/nutrition/26.webp",
+        "alt": "Nature's Own — Whole Wheat"
+      },
+      {
+        "src": "/lifestyle/nutrition/27.webp",
+        "alt": "NecryTalkie — MEMORIES"
+      },
+      {
+        "src": "/lifestyle/nutrition/28.webp",
+        "alt": "NicNac — Ballet on Nic"
+      },
+      {
+        "src": "/lifestyle/nutrition/29.webp",
+        "alt": "Pizza Pops — The Stash"
+      },
+      {
+        "src": "/lifestyle/nutrition/30.webp",
+        "alt": "President's Choice — Summer Insiders Report"
+      },
+      {
+        "src": "/lifestyle/nutrition/31.webp",
+        "alt": "Quesos del Vecchio — Our Story"
+      },
+      {
+        "src": "/lifestyle/nutrition/32.webp",
+        "alt": "Richard Linklater — Bernie"
+      },
+      {
+        "src": "/lifestyle/nutrition/33.webp",
+        "alt": "Ruben Riermeier — Digital Detox 2"
+      },
+      {
+        "src": "/lifestyle/nutrition/34.webp",
+        "alt": "Ruben Riermeier — Digital Detox"
+      },
+      {
+        "src": "/lifestyle/nutrition/35.webp",
+        "alt": "Sandre — Presion"
+      },
+      {
+        "src": "/lifestyle/nutrition/36.webp",
+        "alt": "Sapphire Fragrances — Sapphire Fragrances (2019)"
+      },
+      {
+        "src": "/lifestyle/nutrition/37.webp",
+        "alt": "The Hungry Tourist — Tokyo Diaries"
+      },
+      {
+        "src": "/lifestyle/nutrition/38.webp",
+        "alt": "WhatsApp — Avatars"
+      }
+    ],
+    "palette": ["#5F462F", "#231B12", "#A36131", "#BA9556", "#ADA99B"]
+  },
+  "movement": {
+    "images": [
+      {
+        "src": "/lifestyle/movement/01.webp",
+        "alt": "Arc'teryx — Then You're Just Floating",
+        "video": "/lifestyle/movement/01.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/02.webp",
+        "alt": "Cameron Goold — My Most Profound Obsession"
+      },
+      {
+        "src": "/lifestyle/movement/03.webp",
+        "alt": "Channel Tres — Creatine",
+        "video": "/lifestyle/movement/03.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/04.webp",
+        "alt": "Ciele — Icon",
+        "video": "/lifestyle/movement/04.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/05.webp",
+        "alt": "FITNESSMANIA — Pilates",
+        "video": "/lifestyle/movement/05.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/06.webp",
+        "alt": "Florian Martiny — Salomon SS25",
+        "video": "/lifestyle/movement/06.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/07.webp",
+        "alt": "Hoka — Trail Fly",
+        "video": "/lifestyle/movement/07.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/08.webp",
+        "alt": "Huawei — Watch 2",
+        "video": "/lifestyle/movement/08.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/09.webp",
+        "alt": "Ian — Goodbye Sea of Tranquility",
+        "video": "/lifestyle/movement/09.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/10.webp",
+        "alt": "Lena — Loyal to myself",
+        "video": "/lifestyle/movement/10.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/11.webp",
+        "alt": "Logic1000 — The Only One",
+        "video": "/lifestyle/movement/11.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/12.webp",
+        "alt": "On — LN 1 2",
+        "video": "/lifestyle/movement/12.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/13.webp",
+        "alt": "On — LN 1"
+      },
+      {
+        "src": "/lifestyle/movement/14.webp",
+        "alt": "On — Moving Together"
+      },
+      {
+        "src": "/lifestyle/movement/15.webp",
+        "alt": "On — The Speedboard",
+        "video": "/lifestyle/movement/15.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/16.webp",
+        "alt": "Oshee — Silence. Everything Is Still Possible"
+      },
+      {
+        "src": "/lifestyle/movement/17.webp",
+        "alt": "Tanza Activewear — The Cave",
+        "video": "/lifestyle/movement/17.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/18.webp",
+        "alt": "Thomas Rhett — Where We Started",
+        "video": "/lifestyle/movement/18.mp4"
+      },
+      {
+        "src": "/lifestyle/movement/19.webp",
+        "alt": "Tory Lanez — Most High"
+      }
+    ],
+    "palette": ["#181D1C", "#3C483C", "#C4C4BD", "#7D8C72", "#5C5E58"]
+  },
+  "sleep": {
+    "images": [
+      {
+        "src": "/lifestyle/sleep/01.webp",
+        "alt": "Anna Andreunot — Torrent Sanguini"
+      },
+      {
+        "src": "/lifestyle/sleep/02.webp",
+        "alt": "Anthropic — The Societal Impacts of AI 2"
+      },
+      {
+        "src": "/lifestyle/sleep/03.webp",
+        "alt": "Anthropic — The Societal Impacts of AI"
+      },
+      {
+        "src": "/lifestyle/sleep/04.webp",
+        "alt": "Apple — Introducing iPhone 11"
+      },
+      {
+        "src": "/lifestyle/sleep/05.webp",
+        "alt": "Bonobo — First Fires"
+      },
+      {
+        "src": "/lifestyle/sleep/06.webp",
+        "alt": "Devan Narsai — Dear Doreen"
+      },
+      {
+        "src": "/lifestyle/sleep/07.webp",
+        "alt": "Grey Goose — Grammys Remixology Coco Jones"
+      },
+      {
+        "src": "/lifestyle/sleep/08.webp",
+        "alt": "Madison Beer — Spinnin"
+      },
+      {
+        "src": "/lifestyle/sleep/09.webp",
+        "alt": "MJH Home — Made"
+      },
+      {
+        "src": "/lifestyle/sleep/10.webp",
+        "alt": "Mouth Breather — Wonder Woman"
+      },
+      {
+        "src": "/lifestyle/sleep/11.webp",
+        "alt": "NEI — Power the Extraordinary"
+      },
+      {
+        "src": "/lifestyle/sleep/12.webp",
+        "alt": "One Development — Inspired By You"
+      },
+      {
+        "src": "/lifestyle/sleep/13.webp",
+        "alt": "Predicta — The Future is Here"
+      },
+      {
+        "src": "/lifestyle/sleep/14.webp",
+        "alt": "Quitline — Beat Cravings Anytime of Day"
+      },
+      {
+        "src": "/lifestyle/sleep/15.webp",
+        "alt": "Rosewood London — People Make the Place"
+      },
+      {
+        "src": "/lifestyle/sleep/16.webp",
+        "alt": "Ross Haines — Around The Bend",
+        "video": "/lifestyle/sleep/16.mp4"
+      },
+      {
+        "src": "/lifestyle/sleep/17.webp",
+        "alt": "Sean Penn — The Pledge"
+      },
+      {
+        "src": "/lifestyle/sleep/18.webp",
+        "alt": "The Rolling Stones — Covered In You"
+      },
+      {
+        "src": "/lifestyle/sleep/19.webp",
+        "alt": "University College Dublin — Future Focused"
+      }
+    ],
+    "palette": ["#0A131A", "#13324D", "#205169", "#698C9D", "#584E4A"]
+  }
+}

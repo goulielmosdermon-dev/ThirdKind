@@ -26,6 +26,7 @@ uniform vec3 strength;
 uniform vec3 response;
 uniform uint seed;
 uniform uint frame;
+uniform bool monochrome;
 in vec2 uv;
 out vec4 color;
 ${colorSpace}
@@ -55,10 +56,12 @@ float field(vec2 p, uint layer) {
 }
 void main() {
   vec3 inputColor = linearize(texture(image, uv).rgb);
+  if (monochrome) inputColor = vec3(dot(inputColor, vec3(0.2126, 0.7152, 0.0722)));
   vec3 result = inputColor;
   float micronPerPixel = 24900.0 / resolution.x;
   float pixelArea = micronPerPixel * micronPerPixel;
   for (int channel = 0; channel < 3; ++channel) {
+    if (monochrome && channel > 0) break;
     float transmission = inputColor[channel];
     if (transmission < 0.00001 || transmission > 0.99999) continue;
     float density = -log(transmission);
@@ -84,6 +87,7 @@ void main() {
     // preserves expected transmission for a lognormal density perturbation.
     result[channel] = exp(-(density + sigma * sampleValue + 0.5*sigma*sigma));
   }
+  if (monochrome) result = vec3(result.r);
   color = vec4(encode(result), 1.0);
 }`;
 

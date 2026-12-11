@@ -1,5 +1,6 @@
 export type RGB = readonly [number, number, number];
 export type FilmGrainOptions = {
+  monochrome?: boolean;
   stock?: '50D' | '250D' | '500T';
   /** Mean crystal radius in microns on a 24.9 mm-wide Super 35 negative. */
   grainSize?: RGB;
@@ -26,6 +27,7 @@ function bounded(value: number, min: number, max: number) {
 export function resolveGrain(options: FilmGrainOptions = {}) {
   const preset = presets[options.stock ?? '250D'];
   return {
+    monochrome: options.monochrome ?? false,
     size: (options.grainSize ?? preset.size).map((value) =>
       bounded(value, 0.1, 2),
     ),

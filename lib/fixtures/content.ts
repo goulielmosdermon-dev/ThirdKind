@@ -176,6 +176,8 @@ const LOCAL_STILL: Record<
   '/work/up-hellas/still-2.png': { width: 2068, height: 1154 },
   '/thoughts/why-storytelling-wins.jpg': { width: 968, height: 882 },
   '/thoughts/right-stories.jpg': { width: 896, height: 1152 },
+  '/thoughts/corporate-lifeless.svg': { width: 1080, height: 1350 },
+  '/thoughts/ten-ways.svg': { width: 1080, height: 1350 },
 };
 
 function optimized(asset: ImageAsset): ImageAsset {
@@ -739,20 +741,20 @@ const articles: Article[] = [
   {
     _id: 'article-corporate-creative',
     _type: 'article',
-    title: 'Corporate Creative Doesn’t Have to Be Corporate',
+    title: 'Corporate Don’t Have to Mean Lifeless',
     slug: {
       current:
         'advertising-corporations---people-who-know-a-company-well-are-5-times-more-likely-to-have-a-favorable-opinion-of-it',
     },
     publishedAt: '2025-01-08T00:00:00.000Z',
-    coverImage: image('Corporate Creative Doesn’t Have to Be Corporate'),
+    coverImage: image('Corporate Don’t Have to Mean Lifeless'),
     hoverDescription: 'Familiarity breeds favour. Sterility breeds nothing.',
     tags: ['Brand', 'Creative'],
     excerpt:
       'People who know a company well are far more likely to like it. Film accordingly.',
     body: copy('Placeholder article body for corporate creative.'),
     canvasPosition: { x: 3320, y: 1380, tileWidth: 176, rotation: -5 },
-    seo: { title: 'Corporate Creative Doesn’t Have to Be Corporate' },
+    seo: { title: 'Corporate Don’t Have to Mean Lifeless' },
   },
   {
     _id: 'article-donations',

@@ -26,7 +26,7 @@ const FOLLOW = 0.14;
  * whatever is under it without this having to do anything. It is drawn above
  * the page so nothing can cover it.
  */
-export function ExploreCursor() {
+export function ExploreCursor({ label }: { label?: string } = {}) {
   const [shown, setShown] = useState(false);
   const dotRef = useRef<HTMLSpanElement>(null);
   // Where the pointer is, and where the cursor has got to so far. It closes
@@ -139,6 +139,11 @@ export function ExploreCursor() {
         cap="square"
         join="miter"
       />
+      {label ? (
+        <span className="absolute top-1/2 left-[calc(100%+0.35rem)] max-w-[16rem] -translate-y-1/2 truncate font-sans text-[0.95rem] leading-snug font-semibold tracking-[-0.02em]">
+          {label}
+        </span>
+      ) : null}
     </span>
   );
 }

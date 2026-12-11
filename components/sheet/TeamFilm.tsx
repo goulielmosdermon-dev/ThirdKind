@@ -9,7 +9,7 @@ import styles from './TeamFilm.module.css';
 
 const teamGrain: FilmGrainOptions = {
   stock: '500T',
-  grainStrength: [1.2, 1, 1.4],
+  grainStrength: [0.6, 0.5, 0.7],
   softness: 3,
 };
 
@@ -27,16 +27,17 @@ export function TeamFilm({
     if (!video || !canvas) return;
     let renderer: ReturnType<typeof createGrainRenderer>;
     try {
-      renderer = createGrainRenderer(canvas, options);
+      renderer = createGrainRenderer(canvas, { ...options, monochrome: true });
     } catch {
       return;
     }
     let request = 0;
+    let videoRequest = 0;
     let lastFrame = -1;
     let visible = false;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const tick = (now: number) => {
-      const frame = Math.floor((now * 24) / 1000);
+    const renderFrame = (mediaTime: number) => {
+      const frame = Math.round(mediaTime * 24);
       if (
         visible &&
         !document.hidden &&
@@ -49,19 +50,28 @@ export function TeamFilm({
           lastFrame = frame;
         } catch {
           canvas.style.opacity = '0';
-          renderer.dispose();
-          return;
+          return false;
         }
       }
-      request = requestAnimationFrame(tick);
+      return true;
+    };
+    const tick = () => {
+      if (renderFrame(video.currentTime)) request = requestAnimationFrame(tick);
+    };
+    const videoTick: VideoFrameRequestCallback = (_now, metadata) => {
+      if (renderFrame(metadata.mediaTime))
+        videoRequest = video.requestVideoFrameCallback(videoTick);
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry?.isIntersecting ?? false;
     });
     observer.observe(video);
-    request = requestAnimationFrame(tick);
+    if ('requestVideoFrameCallback' in video)
+      videoRequest = video.requestVideoFrameCallback(videoTick);
+    else request = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(request);
+      if (videoRequest) video.cancelVideoFrameCallback(videoRequest);
       observer.disconnect();
       renderer.dispose();
       canvas.style.opacity = '0';
@@ -72,8 +82,8 @@ export function TeamFilm({
     <div className={styles.film}>
       <video
         ref={videoRef}
-        src="/team/playback.mp4?v=3"
-        poster="/team/playback-poster.webp?v=3"
+        src="/team/playback-sequence-bw.mp4"
+        poster="/team/playback-sequence-bw.png"
         aria-label="ThirdKind team film"
         autoPlay
         muted

@@ -1,0 +1,163 @@
+.canvvs-page {
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+}
+.canvvs-page :is(h1, h2, p, span, button) {
+  font-family: inherit;
+}
+.canvvs-hero {
+  position: relative;
+  width: 100%;
+  height: 90svh;
+  background: #061019;
+}
+.canvvs-hero > img {
+  object-fit: cover;
+}
+.canvvs-hero-brand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  color: #fff;
+}
+.canvvs-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(64px, 8vw, 120px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.canvvs-hero-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.canvvs-hero-logos img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+.canvvs-hero-logos .canvvs-nike-logo {
+  width: clamp(70px, 7vw, 100px);
+}
+.canvvs-hero-logos .canvvs-canvvs-logo {
+  width: clamp(36px, 3.6vw, 48px);
+}
+.canvvs-hero-logos span {
+  font-size: 22px;
+  font-weight: 400;
+}
+.canvvs-scroll-cue {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 24px;
+  width: 48px;
+  height: 48px;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  animation: canvvs-arrow-pulse 1.8s ease-in-out infinite;
+}
+.canvvs-scroll-cue svg {
+  width: 28px;
+  height: 36px;
+}
+.canvvs-story {
+  position: relative;
+  height: calc((var(--passage-count) * 140 + 100) * 1svh);
+}
+.canvvs-story-frame {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  padding: clamp(24px, 4vw, 64px);
+}
+.canvvs-story-passage {
+  grid-area: 1 / 1;
+  width: min(100%, 1250px);
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 68px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  visibility: hidden;
+  will-change: transform;
+}
+.canvvs-story-passage:first-child {
+  visibility: visible;
+}
+.canvvs-story-word {
+  display: inline-block;
+}
+.canvvs-story-passage [data-character] {
+  opacity: 0.15;
+}
+.canvvs-references {
+  padding: clamp(48px, 7vw, 112px) clamp(24px, 4vw, 64px) 64px;
+}
+.canvvs-references h2 {
+  margin: 0 0 48px;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+@keyframes canvvs-arrow-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .canvvs-scroll-cue {
+    animation: none;
+  }
+  .canvvs-story {
+    height: auto;
+  }
+  .canvvs-story-frame {
+    position: static;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .canvvs-story-passage {
+    visibility: visible !important;
+    transform: none !important;
+    padding-block: 12svh;
+  }
+  .canvvs-story-passage [data-character] {
+    opacity: 1 !important;
+  }
+}
+
+.canvvs-hero-logos .canvvs-canvvs-logo {
+  filter: brightness(0) invert(1);
+}
+.canvvs-page,
+.canvvs-page a,
+.canvvs-page button,
+.canvvs-page [data-character] {
+  cursor:
+    url('/Collab/cursor-arrow.svg') 3 2,
+    auto;
+}
+.canvvs-page .collab-reference-item,
+.canvvs-page .collab-reference-item img,
+.canvvs-page .collab-preview-image {
+  cursor:
+    url('/Collab/pointer-hand.svg') 12 3,
+    pointer;
+}

@@ -56,6 +56,7 @@ export function createGrainRenderer(
       'response',
       'seed',
       'frame',
+      'monochrome',
     ]);
     const optics = program(scan, ['image', 'direction', 'softness']);
     const texture = () => {
@@ -95,6 +96,7 @@ export function createGrainRenderer(
     gl.uniform3fv(u.strength!, config.strength);
     gl.uniform3fv(u.response!, config.response);
     gl.uniform1ui(u.seed!, config.seed);
+    gl.uniform1i(u.monochrome!, config.monochrome ? 1 : 0);
     gl.useProgram(optics.program);
     gl.uniform1i(optics.uniforms.image!, 0);
 

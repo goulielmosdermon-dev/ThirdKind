@@ -1,15 +1,14 @@
 'use client';
 
-import Image from 'next/image';
 import type { CSSProperties } from 'react';
 
 import { AppLink, useFramed } from '@/components/mobile/MobileChrome';
 
 import { PortableBody } from '@/components/sheet/PortableBody';
 import { Sheet } from '@/components/sheet/Sheet';
+import { ThoughtCover } from '@/components/sheet/ThoughtCover';
 import { HEADER_LINE } from '@/lib/type/display';
 import { readMinutes, splitTitle } from '@/lib/content/articleTitle';
-import { isUnoptimizedSrc } from '@/lib/content/mediaSrc';
 import type { Article } from '@/types/content';
 
 function LinkedInMark() {
@@ -85,14 +84,12 @@ export function ArticleSheet({
             } as CSSProperties
           }
         >
-          <Image
-            src={article.coverImage.src}
+          <ThoughtCover
+            cover={article.coverImage}
             alt={article.coverImage.alt}
             fill
             priority
             sizes="100vw"
-            unoptimized={isUnoptimizedSrc(article.coverImage.src)}
-            className="object-cover"
           />
         </div>
 
@@ -146,15 +143,10 @@ export function ArticleSheet({
                         so the row is even along the top and ragged along the
                         bottom, which is the picture's own business. */}
                     <span className="mt-3 block w-full overflow-hidden bg-hairline">
-                      <Image
-                        src={item.coverImage.src}
+                      <ThoughtCover
+                        cover={item.coverImage}
                         alt=""
-                        width={item.coverImage.width}
-                        height={item.coverImage.height}
                         sizes="(max-width: 767px) 78vw, 40vw"
-                        quality={95}
-                        unoptimized={isUnoptimizedSrc(item.coverImage.src)}
-                        className="h-auto w-full"
                       />
                     </span>
                   </AppLink>

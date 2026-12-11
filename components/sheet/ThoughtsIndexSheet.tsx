@@ -1,12 +1,11 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 
 import { AppLink, useFramed } from '@/components/mobile/MobileChrome';
 import { IndexHeading } from '@/components/sheet/IndexHeading';
 import { Sheet } from '@/components/sheet/Sheet';
-import { isUnoptimizedAsset } from '@/lib/content/mediaSrc';
+import { ThoughtCover } from '@/components/sheet/ThoughtCover';
 import { readMinutes, splitTitle } from '@/lib/content/articleTitle';
 import { EDITORIAL_LINE } from '@/lib/type/display';
 import type { Article } from '@/types/content';
@@ -53,7 +52,7 @@ function ArticleRow({ article }: { article: Article }) {
 
       <span
         aria-hidden
-        className={`pointer-events-none absolute top-1/2 left-0 z-20 hidden w-[min(16cqi,10rem)] overflow-hidden bg-hairline transition-opacity duration-300 md:block ${
+        className={`pointer-events-none absolute top-1/2 left-0 z-20 hidden w-[min(28cqi,18rem)] overflow-hidden bg-hairline transition-opacity duration-300 md:block ${
           hover ? 'opacity-100' : 'opacity-0'
         }`}
         style={{
@@ -61,15 +60,7 @@ function ArticleRow({ article }: { article: Article }) {
           transform: `translate(calc(${x}px - 50%), -50%)`,
         }}
       >
-        <Image
-          src={article.coverImage.src}
-          alt=""
-          fill
-          sizes="10rem"
-          quality={90}
-          unoptimized={isUnoptimizedAsset(article.coverImage)}
-          className="object-cover"
-        />
+        <ThoughtCover cover={article.coverImage} alt="" fill sizes="18rem" />
       </span>
     </AppLink>
   );

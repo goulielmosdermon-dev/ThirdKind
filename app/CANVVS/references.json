@@ -1,0 +1,69 @@
+[
+  {
+    "src": "/CANVVS/references/reference-01.png",
+    "alt": "GIANT film reference 1",
+    "w": 3700,
+    "h": 2086
+  },
+  {
+    "src": "/CANVVS/references/reference-02.png",
+    "alt": "GIANT film reference 2",
+    "w": 3704,
+    "h": 2088,
+    "cropSides": 0.12
+  },
+  {
+    "src": "/CANVVS/references/reference-03.png",
+    "alt": "GIANT film reference 3",
+    "w": 2582,
+    "h": 2060
+  },
+  {
+    "src": "/CANVVS/references/reference-04.png",
+    "alt": "GIANT film reference 4",
+    "w": 2300,
+    "h": 1700
+  },
+  {
+    "src": "/CANVVS/references/reference-05.png",
+    "alt": "GIANT film reference 5",
+    "w": 1456,
+    "h": 1710
+  },
+  {
+    "src": "/CANVVS/references/reference-06.png",
+    "alt": "GIANT film reference 6",
+    "w": 1592,
+    "h": 1378
+  },
+  {
+    "src": "/CANVVS/references/reference-07.png",
+    "alt": "GIANT film reference 7",
+    "w": 3050,
+    "h": 1356
+  },
+  {
+    "src": "/CANVVS/references/reference-08.png",
+    "alt": "GIANT film reference 8",
+    "w": 2222,
+    "h": 1694
+  },
+  {
+    "src": "/CANVVS/references/reference-09.png",
+    "alt": "GIANT film reference 9",
+    "w": 2510,
+    "h": 1682
+  },
+  {
+    "src": "/CANVVS/references/reference-10.png",
+    "alt": "GIANT film reference 10",
+    "w": 2750,
+    "h": 1712
+  },
+  {
+    "src": "/CANVVS/references/reference-11.png",
+    "alt": "GIANT film reference 11",
+    "w": 2452,
+    "h": 1672
+  }
+]

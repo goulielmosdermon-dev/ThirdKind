@@ -4,7 +4,6 @@
   aspect-ratio: 160 / 81;
   overflow: hidden;
   background: #000;
-  filter: grayscale(1);
 }
 
 .film video {

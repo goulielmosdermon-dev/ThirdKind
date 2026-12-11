@@ -72,8 +72,8 @@ export function TeamFilm({
     <div className={styles.film}>
       <video
         ref={videoRef}
-        src="/team/playback.mp4"
-        poster="/team/playback-poster.webp"
+        src="/team/playback.mp4?v=2"
+        poster="/team/playback-poster.webp?v=2"
         aria-label="ThirdKind team film"
         autoPlay
         muted

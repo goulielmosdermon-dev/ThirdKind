@@ -1,0 +1,29 @@
+.film {
+  position: relative;
+  margin-top: 2.5rem;
+  aspect-ratio: 160 / 81;
+  overflow: hidden;
+  background: #000;
+  filter: grayscale(1);
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: calc(100% / 0.9);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.grainCanvas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(100% / 0.9);
+  opacity: 0;
+  pointer-events: none;
+}

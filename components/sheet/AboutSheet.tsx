@@ -9,6 +9,7 @@ import { ServicesFaq } from '@/components/sheet/ServicesFaq';
 import { ServicesVenn } from '@/components/sheet/ServicesVenn';
 import { ServicesHands } from '@/components/sheet/ServicesHands';
 import { Sheet } from '@/components/sheet/Sheet';
+import { TeamFilm } from './TeamFilm';
 import { useMobileSpotlight } from '@/lib/chrome/useMobileSpotlight';
 import { isUnoptimizedSrc } from '@/lib/content/mediaSrc';
 import { MOTION } from '@/lib/motion/tokens';
@@ -456,9 +457,21 @@ export function AboutSheet({
                 </ul>
               ) : null}
               {section.key === 'team' ? (
-                <p className="mt-20 max-w-[36rem] text-[1.05rem] leading-snug text-mute @md:mt-24">
-                  {TEAM_NAME}
-                </p>
+                <>
+                  <p className="mt-20 font-sans text-[clamp(2rem,4.8vw,4.5rem)] leading-[1.16] tracking-[-0.015em] text-ink @md:mt-24">
+                    {TEAM_NAME}
+                  </p>
+                  <TeamFilm />
+                  <p className="mt-10 font-sans text-[clamp(2rem,4.8vw,4.5rem)] leading-[1.16] tracking-[-0.015em] text-ink">
+                    Gonçalo and Goulielmos are not traditional ad men, and that
+                    gives them a competitive advantage. They think differently
+                    from your average creative director. Their passion is
+                    cinema, and their values are honesty, transparency and
+                    independence. They believe communication deserves to go
+                    beyond ordinary media and today’s AI slop. While most look
+                    at the moon, they often find themselves gazing at the stars.
+                  </p>
+                </>
               ) : null}
 
               {section.key === 'why'

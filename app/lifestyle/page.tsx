@@ -45,19 +45,16 @@ const topics = [
     id: 'nutrition',
     title: 'Nutrition',
     episode: 1,
-    question: 'What’s really behind your 3 p.m. slump?',
   },
   {
     id: 'movement',
     title: 'Movement',
     episode: 2,
-    question: 'Why are we so tired on days we barely move?',
   },
   {
     id: 'sleep',
     title: 'Sleep',
     episode: 3,
-    question: 'Why are you exhausted all day, then wide awake at bedtime?',
   },
 ] as const;
 
@@ -65,7 +62,20 @@ export default function LifestylePage() {
   return (
     <main className={styles.page}>
       <ScrollMotion />
-      <section className={styles.panel} aria-labelledby="wellness-title">
+      <section
+        className={`${styles.panel} ${styles.headerPanel}`}
+        aria-labelledby="wellness-title"
+      >
+        <div className={styles.headerBackground} aria-hidden="true">
+          <video
+            src="/lifestyle/header.mp4"
+            poster="/lifestyle/movement/07.webp"
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        </div>
         <h1 id="wellness-title" className={styles.openingTitle}>
           <span className={styles.headerWord}>Wellness</span>{' '}
           <span className={styles.serifTitle}>
@@ -73,6 +83,23 @@ export default function LifestylePage() {
             <span className={styles.headerWord}>Proposal</span>
           </span>
         </h1>
+        <a
+          href="#episodes"
+          className={styles.headerScroll}
+          aria-label="Scroll to episodes"
+        >
+          <svg
+            viewBox="0 0 24 32"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v25M4 20l8 8 8-8" />
+          </svg>
+        </a>
       </section>
 
       <EpisodePosters />
@@ -117,7 +144,6 @@ export default function LifestylePage() {
                 </span>
                 {title}
               </h2>
-              <p>{topic.question}</p>
               <ul className={styles.palette} aria-label="Color palette">
                 {palette.map((color) => (
                   <li

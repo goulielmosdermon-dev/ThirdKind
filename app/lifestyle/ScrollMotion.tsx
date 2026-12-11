@@ -11,12 +11,6 @@ export function ScrollMotion() {
     const page = document.querySelector<HTMLElement>(`.${styles.page}`);
     if (!page) return;
 
-    const header = page.querySelector<HTMLElement>(
-      '[aria-labelledby="wellness-title"]',
-    );
-    const openingLine = page.querySelector<HTMLElement>(
-      '[aria-labelledby="episodes"]',
-    );
     const lines = [
       page.querySelector<HTMLElement>(
         '[aria-label="Interview subjects and approach"]',
@@ -64,15 +58,6 @@ export function ScrollMotion() {
       }
 
       const viewport = window.innerHeight;
-      if (header && openingLine) {
-        const rect = header.getBoundingClientRect();
-        smooth(
-          openingLine,
-          '--draw-progress',
-          clamp(-rect.top / (rect.height * 0.6)),
-        );
-      }
-
       for (const section of lines) {
         const top = section.getBoundingClientRect().top;
         const progress = clamp((viewport * 0.78 - top) / (viewport * 0.33));

@@ -166,9 +166,17 @@ export default function LifestylePage() {
       >
         <h2 id="service">Service</h2>
         <p>
-          ThirdKind will direct and produce the episodes, using a consistent
-          cinematic style and storytelling approach to bring the different
-          voices and topics together as one series.
+          <a
+            href="https://thirdkindcreative.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.serviceLink}
+          >
+            ThirdKind
+          </a>{' '}
+          will direct and produce the episodes, using a consistent cinematic
+          style and storytelling approach to bring the different voices and
+          topics together as one series.
         </p>
       </section>
       <ReferenceStrip title="Behind the scenes" images={btsImages} singleRow />

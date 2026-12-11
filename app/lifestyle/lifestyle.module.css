@@ -126,19 +126,19 @@
   text-underline-offset: 0.2em;
 }
 
-.page footer a::after {
+.serviceLink::after {
   content: '.';
   visibility: hidden;
 }
 
-.page footer a:hover,
-.page footer a:focus-visible {
+.serviceLink:hover,
+.serviceLink:focus-visible {
   font-family: var(--font-nib), serif;
   font-weight: 600;
 }
 
-.page footer a:hover::after,
-.page footer a:focus-visible::after {
+.serviceLink:hover::after,
+.serviceLink:focus-visible::after {
   visibility: visible;
 }
 

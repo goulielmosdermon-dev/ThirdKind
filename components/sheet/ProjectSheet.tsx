@@ -32,7 +32,7 @@ export function ProjectSheet({
   const country = PROJECT_COUNTRY[project.slug.current];
 
   return (
-    <Sheet title={project.title} tone="editorial">
+    <Sheet title={project.title} tone="editorial" closeHref="/work">
       <article data-surface="light" className="bg-paper">
         <header
           className={`px-12 pb-16 @md:px-[8cqi] @md:pb-[7cqi] ${framed ? 'pt-[9rem]' : 'pt-32 @md:pt-[10cqi]'}`}

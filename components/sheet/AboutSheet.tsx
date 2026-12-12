@@ -287,21 +287,19 @@ function ServicesView({
           framed ? 'pt-[6.5rem]' : 'pt-20 @md:pt-[5cqi]'
         }`}
       >
-        <h1 className="font-display w-full max-w-[40ch] text-[clamp(2.25rem,4.6cqi,3.85rem)] leading-[1.08] text-balance text-ink">
-          {title}.
-        </h1>
+        <h1 className="sr-only">{title}</h1>
 
         {/* One offer, said once. What follows is not a list of things to buy;
           it is the order the one thing gets made in. */}
         {lede ? (
-          <div className="mt-[4cqi] max-md:mt-12">
-            <h2 className="font-sans text-[1.65rem] leading-snug font-semibold text-ink">
+          <div>
+            <h2 className="font-sans text-[clamp(2rem,4.8vw,4.5rem)] leading-[1.16] tracking-[-0.015em] text-ink">
               {lede.headline}
             </h2>
             {lede.body.map((paragraph) => (
               <p
                 key={paragraph}
-                className="mt-[2cqi] text-[clamp(1.2rem,2.2cqi,1.45rem)] leading-[1.45] text-ink"
+                className="mt-[0.9em] font-sans text-[clamp(2rem,4.8vw,4.5rem)] leading-[1.16] tracking-[-0.015em] text-ink"
               >
                 {paragraph}
               </p>
@@ -351,15 +349,11 @@ export function AboutSheet({
   } else if (section.key === 'why') {
     intro = '';
   }
-  // The full stop is the heading's, not the section's. Why carries no heading
-  // at all: the page opens on the argument itself. The tab, the nav and the
-  // canvas still read the plain title.
+  // Why and Team carry no visible heading: the pages open on the argument and
+  // the portraits themselves. The tab, the nav, the canvas and screen readers
+  // still read the plain title.
   const heading =
-    section.key === 'team'
-      ? `${section.title}.`
-      : section.key === 'why'
-        ? ''
-        : section.title;
+    section.key === 'team' || section.key === 'why' ? '' : section.title;
   const process = section.key === 'process';
   const poemPage = section.key === 'poem';
   const services = section.key === 'services';
@@ -415,7 +409,9 @@ export function AboutSheet({
                 <h1 className="font-display mt-4 w-full max-w-[40ch] text-[clamp(2.25rem,4.6cqi,3.85rem)] leading-[1.08] text-balance text-ink">
                   {heading}
                 </h1>
-              ) : null}
+              ) : (
+                <h1 className="sr-only">{section.title}</h1>
+              )}
               {intro ? (
                 <p className="mt-6 max-w-[36rem] text-[1.05rem] leading-snug text-mute">
                   {intro}

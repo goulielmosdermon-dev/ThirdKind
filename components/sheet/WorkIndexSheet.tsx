@@ -242,7 +242,7 @@ export function WorkIndexSheet({
       <div data-surface="light" className="bg-paper">
         <div
           // Clear of the close button, which floats over this corner.
-          className={`px-[3cqi] pb-[3cqi] max-md:px-12 ${
+          className={`px-[3cqi] max-md:px-12 ${
             framed ? 'pt-[6.5rem]' : 'pt-20 @md:pt-24'
           }`}
         >

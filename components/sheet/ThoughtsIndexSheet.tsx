@@ -73,7 +73,7 @@ export function ThoughtsIndexSheet({ articles }: { articles: Article[] }) {
     <Sheet title="Thoughts" tone="editorial">
       <div data-surface="light" className="bg-paper">
         <div
-          className={`px-[3cqi] pb-[3cqi] max-md:px-12 ${
+          className={`px-[3cqi] max-md:px-12 ${
             framed ? 'pt-[6.5rem]' : 'pt-20 @md:pt-24'
           }`}
         >

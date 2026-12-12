@@ -1,11 +1,8 @@
 import type { ReactNode } from 'react';
 
 /**
- * The masthead both index sheets share: the section name set solid, followed
- * by its standfirst on the same line so the two read as one sentence.
- *
- * The name is set in Nib Pro's SemiBold and the standfirst drops back on tone,
- * so the two halves read apart without a second weight.
+ * The heading both index sheets share. It is kept for screen readers only:
+ * the pages open straight on the work itself, with no visible title.
  */
 export function IndexHeading({
   name,
@@ -15,7 +12,7 @@ export function IndexHeading({
   standfirst?: ReactNode;
 }) {
   return (
-    <h1 className="font-display text-[clamp(1.6rem,5.2cqi,3.6rem)] leading-[1.08] tracking-[-0.015em] text-ink">
+    <h1 className="sr-only">
       {name}.
       {standfirst ? (
         <>

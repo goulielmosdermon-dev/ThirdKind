@@ -13,7 +13,11 @@ import {
   type ReactNode,
 } from 'react';
 
-import { useMobileChrome, useFramed } from '@/components/mobile/MobileChrome';
+import {
+  useMobileChrome,
+  useFramed,
+  withMobilePrefix,
+} from '@/components/mobile/MobileChrome';
 import { useSheetNav } from '@/components/sheet/SheetNav';
 import { SiteFooter } from '@/components/chrome/SiteFooter';
 import { MOTION } from '@/lib/motion/tokens';
@@ -21,6 +25,11 @@ import { useSmoothScroll } from '@/lib/canvas/useSmoothScroll';
 
 const SWIPE_PX = 120;
 const SWIPE_VELOCITY = 0.55;
+
+// A sheet closed back to its parent (a project back to Work) hands over to a
+// parent that should simply be there, not slide up a second time. The close
+// names the path it is going to; the sheet that mounts there skips its entry.
+let arriveInstantlyAt: string | null = null;
 
 function focusable(root: HTMLElement): HTMLElement[] {
   return [
@@ -36,8 +45,11 @@ function SheetContent({
   tone = 'chrome',
   panelClassName,
   scrollerClassName,
+  closeHref,
 }: {
   title: string;
+  /** Where closing goes when it cannot step back to the canvas. */
+  closeHref?: string;
   children: ReactNode;
   tone?: 'chrome' | 'editorial';
   panelClassName?: string;
@@ -45,6 +57,11 @@ function SheetContent({
 }) {
   const titleId = useId();
   const router = useRouter();
+  const pathname = usePathname();
+  const [instant] = useState(() => arriveInstantlyAt === pathname);
+  useEffect(() => {
+    arriveInstantlyAt = null;
+  }, []);
   const reduced = useReducedMotion();
   const framed = useFramed();
   const mobile = useMobileChrome();
@@ -74,9 +91,15 @@ function SheetContent({
         router.back();
         return;
       }
+      if (closeHref) {
+        const href = withMobilePrefix(closeHref, Boolean(mobile));
+        arriveInstantlyAt = href;
+        router.push(href);
+        return;
+      }
       router.push(mobile?.homeHref ?? '/');
     });
-  }, [dismissToCanvas, mobile?.homeHref, originNodeId, router]);
+  }, [closeHref, dismissToCanvas, mobile, originNodeId, router]);
 
   const requestClose = useCallback(() => {
     if (closing) {
@@ -209,7 +232,7 @@ function SheetContent({
         type="button"
         aria-label="Close overlay"
         className={`absolute inset-0 bg-ink ${backdropArmed ? '' : 'pointer-events-none'}`}
-        initial={{ opacity: 0 }}
+        initial={instant ? false : { opacity: 0 }}
         animate={{ opacity: closing ? 0 : 0.16 }}
         transition={{ duration: reduced ? MOTION.reduced : MOTION.backdrop }}
         onClick={() => {
@@ -230,7 +253,9 @@ function SheetContent({
             ? `absolute inset-0 flex @container ${framed ? 'h-full' : 'h-dvh'} flex-col bg-paper text-ink outline-none ${panelClassName ?? ''}`
             : `absolute inset-x-0 bottom-0 flex @container ${framed ? 'h-full' : 'h-[min(92dvh,900px)]'} flex-col border-t border-hairline bg-paper text-ink outline-none`
         }
-        initial={reduced ? { opacity: 0 } : { y: '100%', opacity: 1 }}
+        initial={
+          instant ? false : reduced ? { opacity: 0 } : { y: '100%', opacity: 1 }
+        }
         animate={
           reduced
             ? { opacity: closing ? 0 : 1 }

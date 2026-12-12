@@ -108,7 +108,7 @@ export function createGrainRenderer(
         const width = Math.max(
           2,
           Math.min(
-            1920,
+            2560,
             video.videoWidth,
             Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)),
           ),

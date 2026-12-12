@@ -9,7 +9,7 @@ import styles from './TeamFilm.module.css';
 
 const teamGrain: FilmGrainOptions = {
   stock: '500T',
-  grainStrength: [0.65, 0.55, 0.75],
+  grainStrength: [0.3, 0.25, 0.35],
   // Scanned as 16 mm so the grain reads on a Retina screen, where a Super 35
   // crystal falls below a single pixel.
   gauge: 10260,
@@ -135,8 +135,8 @@ export function TeamFilm({
     <div className={styles.film}>
       <video
         ref={videoRef}
-        src="/team/playback-sequence-bw.mp4"
-        poster="/team/playback-sequence-bw.png"
+        src="/team/playback-sequence-bw.mp4?v=2560"
+        poster="/team/playback-sequence-bw.jpg"
         aria-label="ThirdKind team film"
         autoPlay
         muted

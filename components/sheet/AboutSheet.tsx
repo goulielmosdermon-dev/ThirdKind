@@ -104,6 +104,7 @@ function TeamPortrait({
           alt={member.portrait.alt}
           fill
           sizes="(min-width: 768px) 340px, 45vw"
+          quality={90}
           unoptimized={isUnoptimizedSrc(member.portrait.src)}
           className="object-cover"
         />

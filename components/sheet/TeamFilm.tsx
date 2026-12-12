@@ -9,8 +9,11 @@ import styles from './TeamFilm.module.css';
 
 const teamGrain: FilmGrainOptions = {
   stock: '500T',
-  grainStrength: [0.6, 0.5, 0.7],
-  softness: 3,
+  grainStrength: [0.65, 0.55, 0.75],
+  // Scanned as 16 mm so the grain reads on a Retina screen, where a Super 35
+  // crystal falls below a single pixel.
+  gauge: 10260,
+  softness: 2,
 };
 
 export function TeamFilm({
@@ -20,17 +23,52 @@ export function TeamFilm({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fallbackRef = useRef<HTMLDivElement>(null);
+
+  // A plain noise tile for browsers where the WebGL grain can't run, such as
+  // an editor's embedded preview. It stays on until the GPU grain draws.
+  useEffect(() => {
+    const layer = fallbackRef.current;
+    if (!layer) return;
+    const size = 256;
+    const tile = document.createElement('canvas');
+    tile.width = size;
+    tile.height = size;
+    const context = tile.getContext('2d');
+    if (!context) return;
+    const pixels = context.createImageData(size, size);
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      // Sum of three uniforms: a cheap, roughly Gaussian grain.
+      const value = ((Math.random() + Math.random() + Math.random()) / 3) * 255;
+      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = value;
+      pixels.data[i + 3] = 255;
+    }
+    context.putImageData(pixels, 0, 0);
+    layer.style.backgroundImage = `url(${tile.toDataURL()})`;
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
     if (!video || !canvas) return;
-    let renderer: ReturnType<typeof createGrainRenderer>;
-    try {
-      renderer = createGrainRenderer(canvas, { ...options, monochrome: true });
-    } catch {
-      return;
-    }
+    const film = canvas.parentElement;
+    const gpu = (on: boolean) => {
+      canvas.style.opacity = on ? '1' : '0';
+      if (film) film.dataset.gpu = on ? 'on' : 'off';
+    };
+    let renderer: ReturnType<typeof createGrainRenderer> | null = null;
+    const build = () => {
+      try {
+        renderer = createGrainRenderer(canvas, {
+          ...options,
+          monochrome: true,
+        });
+      } catch {
+        renderer = null;
+      }
+    };
+    build();
+    if (!renderer) return;
     let request = 0;
     let videoRequest = 0;
     let lastFrame = -1;
@@ -42,26 +80,39 @@ export function TeamFilm({
         visible &&
         !document.hidden &&
         video.readyState >= 2 &&
-        frame !== lastFrame
+        frame !== lastFrame &&
+        renderer
       ) {
+        // A failed frame only hides the grain until the next one: the loop
+        // keeps running so a passing GPU hiccup doesn't strip it for good.
         try {
           renderer.render(video, reduced.matches ? 0 : frame);
-          canvas.style.opacity = '1';
+          gpu(true);
           lastFrame = frame;
         } catch {
-          canvas.style.opacity = '0';
-          return false;
+          gpu(false);
         }
       }
-      return true;
     };
     const tick = () => {
-      if (renderFrame(video.currentTime)) request = requestAnimationFrame(tick);
+      renderFrame(video.currentTime);
+      request = requestAnimationFrame(tick);
     };
     const videoTick: VideoFrameRequestCallback = (_now, metadata) => {
-      if (renderFrame(metadata.mediaTime))
-        videoRequest = video.requestVideoFrameCallback(videoTick);
+      renderFrame(metadata.mediaTime);
+      videoRequest = video.requestVideoFrameCallback(videoTick);
     };
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      gpu(false);
+      renderer = null;
+    };
+    const onRestored = () => {
+      build();
+      lastFrame = -1;
+    };
+    canvas.addEventListener('webglcontextlost', onLost);
+    canvas.addEventListener('webglcontextrestored', onRestored);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry?.isIntersecting ?? false;
     });
@@ -73,8 +124,10 @@ export function TeamFilm({
       cancelAnimationFrame(request);
       if (videoRequest) video.cancelVideoFrameCallback(videoRequest);
       observer.disconnect();
-      renderer.dispose();
-      canvas.style.opacity = '0';
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
+      renderer?.dispose();
+      gpu(false);
     };
   }, [options]);
 
@@ -96,6 +149,11 @@ export function TeamFilm({
       <canvas
         ref={canvasRef}
         className={styles.grainCanvas}
+        aria-hidden="true"
+      />
+      <div
+        ref={fallbackRef}
+        className={styles.grainFallback}
         aria-hidden="true"
       />
     </div>

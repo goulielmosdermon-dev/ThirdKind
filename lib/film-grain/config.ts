@@ -8,6 +8,9 @@ export type FilmGrainOptions = {
   shadows?: number;
   midtones?: number;
   highlights?: number;
+  /** Width of the negative in microns: 24900 is Super 35, 10260 is 16 mm.
+   *  A smaller gauge enlarges the grain relative to the frame. */
+  gauge?: number;
   /** Scan point-spread standard deviation, in negative microns. */
   softness?: number;
   seed?: number;
@@ -40,6 +43,7 @@ export function resolveGrain(options: FilmGrainOptions = {}) {
       bounded(options.highlights ?? 0.25, 0, 3),
     ],
     softness: bounded(options.softness ?? preset.softness, 0, 20),
+    gauge: bounded(options.gauge ?? 24900, 1000, 70000),
     seed: (options.seed ?? 7319) >>> 0,
   };
 }

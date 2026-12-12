@@ -27,6 +27,7 @@ uniform vec3 response;
 uniform uint seed;
 uniform uint frame;
 uniform bool monochrome;
+uniform float gauge;
 in vec2 uv;
 out vec4 color;
 ${colorSpace}
@@ -58,7 +59,7 @@ void main() {
   vec3 inputColor = linearize(texture(image, uv).rgb);
   if (monochrome) inputColor = vec3(dot(inputColor, vec3(0.2126, 0.7152, 0.0722)));
   vec3 result = inputColor;
-  float micronPerPixel = 24900.0 / resolution.x;
+  float micronPerPixel = gauge / resolution.x;
   float pixelArea = micronPerPixel * micronPerPixel;
   for (int channel = 0; channel < 3; ++channel) {
     if (monochrome && channel > 0) break;

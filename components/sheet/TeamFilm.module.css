@@ -34,6 +34,61 @@
   object-fit: cover;
 }
 
+/* Noise for when the WebGL grain can't draw: a tile that jumps to a new
+   offset every frame, laid over the footage in overlay mode. */
+.grainFallback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 256px 256px;
+  mix-blend-mode: overlay;
+  opacity: 0.2;
+  animation: grainJump 0.42s steps(1) infinite;
+}
+
+.film[data-gpu='on'] .grainFallback {
+  display: none;
+}
+
+@keyframes grainJump {
+  0% {
+    background-position: 0 0;
+  }
+  10% {
+    background-position: -71px 113px;
+  }
+  20% {
+    background-position: 137px -41px;
+  }
+  30% {
+    background-position: -19px -167px;
+  }
+  40% {
+    background-position: 181px 59px;
+  }
+  50% {
+    background-position: -127px -89px;
+  }
+  60% {
+    background-position: 43px 199px;
+  }
+  70% {
+    background-position: -211px 23px;
+  }
+  80% {
+    background-position: 97px -137px;
+  }
+  90% {
+    background-position: -53px 151px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grainFallback {
+    animation: none;
+  }
+}
+
 /* On a phone the film runs edge to edge, out of the copy's gutter, and twice
    as tall as its widescreen shape would give it, cropped to fill. */
 @container (width < 28rem) {

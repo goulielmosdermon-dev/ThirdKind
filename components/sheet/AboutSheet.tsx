@@ -1,14 +1,15 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'motion/react';
-import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useFramed } from '@/components/mobile/MobileChrome';
 import { ServicesFaq } from '@/components/sheet/ServicesFaq';
 import { ServicesVenn } from '@/components/sheet/ServicesVenn';
 import { ServicesHands } from '@/components/sheet/ServicesHands';
 import { Sheet } from '@/components/sheet/Sheet';
+import { TeamBio } from './TeamBio';
 import { TeamFilm } from './TeamFilm';
 import { useMobileSpotlight } from '@/lib/chrome/useMobileSpotlight';
 import { isUnoptimizedSrc } from '@/lib/content/mediaSrc';
@@ -33,6 +34,10 @@ function TeamPortrait({
   spotlighted,
   index,
   setNode,
+  open,
+  onToggle,
+  onClose,
+  side,
 }: {
   member: { name: string; role: string; portrait: ImageAsset };
   cellClass: string;
@@ -40,10 +45,15 @@ function TeamPortrait({
   spotlighted: boolean;
   index: number;
   setNode: (index: number, node: HTMLElement | null) => void;
+  open: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+  side?: 'left' | 'right';
 }) {
   const reduced = useReducedMotion() ?? false;
   const [hover, setHover] = useState(false);
-  const active = mobile ? spotlighted : hover;
+  // An open bio holds the name and role up on the portrait it belongs to.
+  const active = open || (mobile ? spotlighted : hover);
 
   const copy = {
     off: { transition: { staggerChildren: 0 } },
@@ -97,27 +107,67 @@ function TeamPortrait({
           unoptimized={isUnoptimizedSrc(member.portrait.src)}
           className="object-cover"
         />
-        <motion.div
-          variants={copy}
-          className="absolute inset-x-0 bottom-0 flex flex-col items-start p-[clamp(0.85rem,1.8cqi,1.35rem)] text-white"
+        {/* With the bio open the label leaves for it, sideways, and the cell
+            clips it at the gutter. A plain transition, so the hover
+            variants below still reach the lines. */}
+        <div
+          className="absolute inset-x-0 bottom-0 transition-transform ease-in"
+          style={{
+            // On a phone it drops out through the bottom edge instead, to
+            // head the bio that opens underneath.
+            transform: !open
+              ? 'translate(0, 0)'
+              : mobile
+                ? 'translate(0, 100%)'
+                : side
+                  ? `translate(${side === 'right' ? '100%' : '-100%'}, 0)`
+                  : 'translate(0, 0)',
+            transitionDuration: reduced ? '0ms' : '450ms',
+          }}
         >
-          <span className="block overflow-hidden pt-[0.12em] pb-[0.26em]">
-            <motion.span
-              variants={line}
-              className="font-display block leading-snug"
-              style={{ fontSize: EDITORIAL_LINE }}
-            >
-              {member.name}
-            </motion.span>
-          </span>
-          <motion.span
-            variants={tag}
-            className="mt-1 block font-sans text-[0.85rem] leading-snug text-white/80"
+          <motion.div
+            variants={copy}
+            className="flex flex-col items-start p-[clamp(0.85rem,1.8cqi,1.35rem)] text-white"
           >
-            {member.role}
-          </motion.span>
-        </motion.div>
+            <span className="block overflow-hidden pt-[0.12em] pb-[0.05em]">
+              <motion.span
+                variants={line}
+                className="font-display block leading-tight"
+                style={{ fontSize: EDITORIAL_LINE }}
+              >
+                {member.name}
+              </motion.span>
+            </span>
+            <motion.span
+              variants={tag}
+              className="mt-0 block font-sans text-[0.85rem] leading-snug text-white/80"
+            >
+              {member.role}
+            </motion.span>
+          </motion.div>
+        </div>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-label={`${open ? 'Close' : 'Read'} ${member.name}’s bio`}
+          className="absolute inset-0 cursor-pointer"
+          onClick={onToggle}
+        />
       </motion.div>
+      {/* On a phone there are no neighbours to take over, so the bio opens
+          under the portrait instead. */}
+      <AnimatePresence initial={false}>
+        {mobile && open ? (
+          <TeamBio
+            key="bio"
+            name={member.name}
+            role={member.role}
+            from="top"
+            onClose={onClose}
+            className="relative"
+          />
+        ) : null}
+      </AnimatePresence>
     </li>
   );
 }
@@ -151,6 +201,35 @@ const CELL = [
   // first — so the two rows lean opposite ways instead of lining up.
   '@md:col-start-3 @md:row-start-2',
   '@md:col-start-4 @md:row-start-2',
+];
+
+/**
+ * Where a member's bio opens: the two cells beside them on their own row,
+ * taken from the right when there are two there and from the left when there
+ * are not. The panel lies over whatever those cells hold, portrait or gap.
+ * Written out for the same reason as CELL, and in the same order.
+ */
+const BIO_CELLS = [
+  // Goulielmos, col 1: the two to his right.
+  '@md:col-start-2 @md:col-span-2 @md:row-start-1',
+  // Gonçalo, col 2: the gap and Daria.
+  '@md:col-start-3 @md:col-span-2 @md:row-start-1',
+  // Daria, col 4: nothing to her right, so Gonçalo and the gap.
+  '@md:col-start-2 @md:col-span-2 @md:row-start-1',
+  // Tejas, col 3: one to his right only, so the two gaps to his left.
+  '@md:col-start-1 @md:col-span-2 @md:row-start-2',
+  // Carrie, col 4: Tejas and the gap beside him.
+  '@md:col-start-2 @md:col-span-2 @md:row-start-2',
+];
+
+// Which side of each member their bio opens on, in the same order: the label
+// leaves the portrait towards it and enters the panel from the other side.
+const BIO_SIDE: ('left' | 'right')[] = [
+  'right',
+  'right',
+  'left',
+  'left',
+  'left',
 ];
 
 const TEAM_NAME =
@@ -365,6 +444,54 @@ export function AboutSheet({
   } = useMobileSpotlight(
     section.key === 'team' ? section.teamMembers.length : 0,
   );
+  const [bioOpen, setBioOpen] = useState<number | null>(null);
+  // Team goes dark as the close-encounter paragraph comes up the screen, and
+  // stays dark below it; scrolling back above it brings the paper back.
+  const encounterRef = useRef<HTMLParagraphElement>(null);
+  const [teamDark, setTeamDark] = useState(false);
+  useEffect(() => {
+    const node = encounterRef.current;
+    if (!node) {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) {
+          return;
+        }
+        const top = entry.rootBounds?.top ?? 0;
+        setTeamDark(entry.isIntersecting || entry.boundingClientRect.top < top);
+      },
+      { rootMargin: '0px 0px -35% 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [section.key]);
+  const teamGridRef = useRef<HTMLUListElement>(null);
+  // An open bio closes on Escape before the sheet does, and on any press
+  // outside the team grid.
+  useEffect(() => {
+    if (bioOpen === null) {
+      return;
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setBioOpen(null);
+      }
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!teamGridRef.current?.contains(event.target as Node)) {
+        setBioOpen(null);
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [bioOpen]);
 
   return (
     <Sheet
@@ -373,13 +500,17 @@ export function AboutSheet({
       panelClassName={process ? 'bg-black text-white' : undefined}
     >
       <article
-        data-surface={process ? 'dark' : 'light'}
+        data-surface={process || teamDark ? 'dark' : 'light'}
         // Services is told to be at least as tall as the sheet and to lay its
         // children out in a column, so a short page still fills the panel. The
         // sheet's own height is a real one, so the percentage lands.
-        className={`${process ? 'bg-black text-white' : 'bg-paper'} ${
-          section.key === 'services' ? 'flex min-h-full flex-col' : ''
-        }`}
+        className={`transition-colors duration-700 ease-out ${
+          process
+            ? 'bg-black text-white'
+            : teamDark
+              ? 'bg-ink text-white'
+              : 'bg-paper'
+        } ${section.key === 'services' ? 'flex min-h-full flex-col' : ''}`}
       >
         {poemPage ? (
           <PoemReveal lines={poemLines(poem)} framed={framed} />
@@ -438,7 +569,12 @@ export function AboutSheet({
               }
             >
               {section.key === 'team' ? (
-                <ul className="grid grid-cols-1 gap-x-6 gap-y-12 @md:grid-cols-4">
+                <ul
+                  ref={teamGridRef}
+                  // On a phone the portraits run edge to edge, out of the
+                  // gutter the copy around them keeps.
+                  className="-mx-12 grid grid-cols-1 gap-x-6 gap-y-12 @md:mx-0 @md:grid-cols-4"
+                >
                   {section.teamMembers.map((member, index) => (
                     <TeamPortrait
                       key={member.name}
@@ -448,17 +584,56 @@ export function AboutSheet({
                       spotlighted={teamActive === index}
                       index={index}
                       setNode={setTeamNode}
+                      open={bioOpen === index}
+                      onToggle={() =>
+                        setBioOpen((open) => (open === index ? null : index))
+                      }
+                      onClose={() => setBioOpen(null)}
+                      side={BIO_SIDE[index]}
                     />
                   ))}
+                  {/* Placed after the portraits so it paints over the two
+                      cells it takes; absolutely filled so a long bio can
+                      never make the row taller than the portraits. */}
+                  <AnimatePresence>
+                    {!teamMobile &&
+                    bioOpen !== null &&
+                    section.teamMembers[bioOpen] &&
+                    BIO_CELLS[bioOpen] ? (
+                      <li
+                        key={bioOpen}
+                        className={`relative z-10 ${BIO_CELLS[bioOpen]}`}
+                      >
+                        <TeamBio
+                          name={section.teamMembers[bioOpen].name}
+                          role={section.teamMembers[bioOpen].role}
+                          from={
+                            BIO_SIDE[bioOpen] === 'right' ? 'left' : 'right'
+                          }
+                          onClose={() => setBioOpen(null)}
+                          className="absolute inset-0"
+                        />
+                      </li>
+                    ) : null}
+                  </AnimatePresence>
                 </ul>
               ) : null}
               {section.key === 'team' ? (
                 <>
-                  <p className="mt-20 font-sans text-[clamp(2rem,4.8vw,4.5rem)] leading-[1.16] tracking-[-0.015em] text-ink @md:mt-24">
+                  <p
+                    ref={encounterRef}
+                    className={`mt-20 font-sans text-[clamp(2rem,4.8vw,4.5rem)] leading-[1.16] tracking-[-0.015em] transition-colors duration-700 ease-out @md:mt-24 ${
+                      teamDark ? 'text-white' : 'text-ink'
+                    }`}
+                  >
                     {TEAM_NAME}
                   </p>
                   <TeamFilm />
-                  <p className="mt-10 font-sans text-[clamp(2rem,4.8vw,4.5rem)] leading-[1.16] tracking-[-0.015em] text-ink">
+                  <p
+                    className={`mt-10 font-sans text-[clamp(2rem,4.8vw,4.5rem)] leading-[1.16] tracking-[-0.015em] transition-colors duration-700 ease-out ${
+                      teamDark ? 'text-white' : 'text-ink'
+                    }`}
+                  >
                     Gonçalo and Goulielmos are not traditional ad men, and that
                     gives them a competitive advantage. They think differently
                     from your average creative director. Their passion is

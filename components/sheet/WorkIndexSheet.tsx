@@ -251,7 +251,7 @@ export function WorkIndexSheet({
 
         <div
           ref={gridRef}
-          className="flex items-start gap-[1.6cqi] px-[3cqi] pt-[3cqi] pb-[6cqi] max-md:gap-5 max-md:px-12"
+          className="flex items-start gap-[1.6cqi] px-[3cqi] pt-[3cqi] pb-[6cqi] max-md:gap-5 max-md:px-0"
         >
           {lanes.map((lane, index) => (
             <div

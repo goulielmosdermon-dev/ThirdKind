@@ -44,7 +44,7 @@ export function ArticleSheet({
   const [lead, rest] = splitTitle(article.title);
   const minutes = readMinutes(article);
   return (
-    <Sheet title={article.title} tone="editorial">
+    <Sheet title={article.title} tone="editorial" closeHref="/thoughts">
       <article data-surface="light" className="bg-paper">
         <header
           className={`px-12 pb-16 @md:px-[8cqi] @md:pb-[7cqi] ${framed ? 'pt-[9rem]' : 'pt-32 @md:pt-[10cqi]'}`}
@@ -97,7 +97,7 @@ export function ArticleSheet({
           <PortableBody value={article.body} density="editorial" />
         </div>
 
-        <footer className="mx-auto max-w-[42rem] px-12 pt-8 pb-16 @md:px-0 @md:pb-20">
+        <footer className="mx-auto max-w-[42rem] px-12 pt-8 pb-6 @md:px-0 @md:pb-8">
           <div className="border-t border-hairline pt-10">
             <p className="text-sm text-ink">Written by</p>
             <p className="mt-1 text-sm text-ink">{byline.name}</p>
@@ -117,9 +117,9 @@ export function ArticleSheet({
         </footer>
 
         {moreThoughts.length > 0 ? (
-          <section className="bg-paper pt-20 pb-28">
+          <section className="bg-paper pt-6 pb-28">
             {/* Same width, same crop, same run between them. */}
-            <ul className="flex items-end gap-[2cqi] overflow-x-auto overscroll-x-contain px-[6cqi] pb-2 max-md:gap-6 max-md:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <ul className="flex items-start gap-[2cqi] overflow-x-auto overscroll-x-contain px-[6cqi] pb-2 max-md:gap-6 max-md:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {moreThoughts.map((item) => (
                 <li
                   key={item._id}
@@ -129,11 +129,13 @@ export function ArticleSheet({
                     href={`/thoughts/${item.slug.current}`}
                     className="block"
                   >
-                    {/* The row hangs off the foot: every still ends on the
-                        same line and a tall one grows upward, so the pictures
-                        stand on a shelf rather than dangling from a rail. The
-                        title is held to a height so the gap above each still
-                        is the same whether it ran to one line or two. */}
+                    {/* The row hangs from the top: every title starts on the
+                        same line, right under the byline, and a tall still
+                        grows down. Standing them on the foot instead dropped
+                        every short one's title to the tallest's height and
+                        left a wide gap under the byline. The title is held
+                        to a height so each still starts at the same place
+                        whether it ran to one line or two. */}
                     <div className="min-h-[3rem]">
                       <p className="font-sans text-[1.2rem] leading-tight text-ink">
                         {item.title}

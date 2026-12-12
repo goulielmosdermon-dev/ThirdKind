@@ -22,6 +22,11 @@ function designedKind(src: string): 'heartbeat' | 'ten' | null {
   return null;
 }
 
+/** Designed covers are set on a pale field, so copy laid over them is dark. */
+export function isLightCover(cover: ImageAsset): boolean {
+  return designedKind(cover.src) !== null;
+}
+
 /**
  * Thought covers that are compositions rather than photographs. Same field
  * for both: a soft green-grey radial, with either a fading heartbeat or a

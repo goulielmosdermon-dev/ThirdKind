@@ -27,3 +27,19 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* The video fills the frame whatever its shape, so the grain has to crop
+   the same way rather than stretch to it. */
+.grainCanvas {
+  object-fit: cover;
+}
+
+/* On a phone the film runs edge to edge, out of the copy's gutter, and twice
+   as tall as its widescreen shape would give it, cropped to fill. */
+@container (width < 28rem) {
+  .film {
+    margin-inline: -3rem;
+    width: calc(100% + 6rem);
+    aspect-ratio: 80 / 81;
+  }
+}

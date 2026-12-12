@@ -147,7 +147,7 @@ export function TeamBio({
       role="region"
       aria-label={`${name}, biography`}
       data-surface="dark"
-      className={`overflow-hidden bg-ink ${className ?? 'relative'}`}
+      className={`overflow-hidden bg-night ${className ?? 'relative'}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

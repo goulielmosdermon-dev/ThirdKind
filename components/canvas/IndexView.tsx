@@ -122,7 +122,8 @@ function ManifestoBand({
     <section
       ref={sectionRef}
       data-surface="dark"
-      className="bg-black text-white"
+      // The same night as the Team page when it turns dark.
+      className="bg-night text-white"
     >
       <div
         className={

@@ -508,7 +508,7 @@ export function AboutSheet({
           process
             ? 'bg-black text-white'
             : teamDark
-              ? 'bg-ink text-white'
+              ? 'bg-night text-white'
               : 'bg-paper'
         } ${section.key === 'services' ? 'flex min-h-full flex-col' : ''}`}
       >

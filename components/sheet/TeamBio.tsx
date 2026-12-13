@@ -147,7 +147,10 @@ export function TeamBio({
       role="region"
       aria-label={`${name}, biography`}
       data-surface="dark"
-      className={`overflow-hidden bg-night ${className ?? 'relative'}`}
+      className={`overflow-hidden bg-night ${
+        // On a phone the bio opens under the portrait: give it room to read.
+        from === 'top' ? 'flex min-h-[75svh] flex-col' : ''
+      } ${className ?? 'relative'}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -156,7 +159,7 @@ export function TeamBio({
       {from === 'top' && role ? (
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none flex flex-col items-start px-[clamp(1.25rem,2.6cqi,2.5rem)] pt-[clamp(1.25rem,2.6cqi,2.5rem)] pr-14 text-white"
+          className="pointer-events-none flex flex-col items-start px-10 pt-10 pr-16 text-white"
           initial={reduced ? { opacity: 0 } : { y: '-100%' }}
           animate={reduced ? { opacity: 1 } : { y: '0%' }}
           exit={reduced ? { opacity: 0 } : { y: '-100%' }}
@@ -170,12 +173,12 @@ export function TeamBio({
         // long bio does not, it scrolls from its first line instead of losing it.
         // With a label in the corner the text stops above it, so a bio that
         // scrolls never runs underneath the name.
-        className={`flex flex-col overflow-y-auto overscroll-contain px-[clamp(1.25rem,2.6cqi,2.5rem)] text-white ${
+        className={`flex flex-col overflow-y-auto overscroll-contain text-white ${
           sideways
-            ? 'absolute inset-x-0 top-0 pt-[clamp(1.25rem,2.6cqi,2.5rem)] pb-2'
+            ? 'absolute inset-x-0 top-0 px-[clamp(1.25rem,2.6cqi,2.5rem)] pt-[clamp(1.25rem,2.6cqi,2.5rem)] pb-2'
             : from === 'top'
-              ? 'pt-4 pb-[clamp(1.25rem,2.6cqi,2.5rem)]'
-              : 'h-full pt-[clamp(1.25rem,2.6cqi,2.5rem)] pb-[clamp(1.25rem,2.6cqi,2.5rem)]'
+              ? 'flex-1 px-10 pt-8 pb-12'
+              : 'h-full px-[clamp(1.25rem,2.6cqi,2.5rem)] pt-[clamp(1.25rem,2.6cqi,2.5rem)] pb-[clamp(1.25rem,2.6cqi,2.5rem)]'
         }`}
         style={sideways ? { bottom: labelHeight } : undefined}
         variants={lines}

@@ -147,7 +147,7 @@ function ProjectCard({
         </span>
         <motion.span
           variants={copy}
-          className="absolute inset-x-0 bottom-0 flex flex-col items-start p-[clamp(1rem,2cqi,1.75rem)] text-white"
+          className="absolute inset-x-0 bottom-0 flex flex-col items-start p-[clamp(1rem,2cqi,1.75rem)] pb-[clamp(2rem,4cqi,3.5rem)] pl-[clamp(2rem,4cqi,3.5rem)] text-white"
         >
           <span className="block overflow-hidden pt-[0.12em] pb-[0.26em]">
             <motion.span

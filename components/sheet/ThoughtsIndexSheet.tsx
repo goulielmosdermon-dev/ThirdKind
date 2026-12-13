@@ -131,7 +131,7 @@ export function ThoughtsIndexSheet({ articles }: { articles: Article[] }) {
         >
           <ul
             className={`group/list m-0 list-none p-0 ${
-              mobile ? 'flex flex-col gap-5' : ''
+              mobile ? 'flex flex-col gap-12' : ''
             }`}
           >
             {articles.map((article) => (

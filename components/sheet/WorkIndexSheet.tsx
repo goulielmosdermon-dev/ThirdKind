@@ -251,13 +251,13 @@ export function WorkIndexSheet({
 
         <div
           ref={gridRef}
-          className="flex items-start gap-[1.6cqi] px-[3cqi] pt-[3cqi] pb-[6cqi] max-md:gap-5 max-md:px-0"
+          className="flex items-start gap-[1.6cqi] px-[3cqi] pt-[3cqi] pb-[6cqi] max-md:gap-12 max-md:px-0"
         >
           {lanes.map((lane, index) => (
             <div
               key={index}
               // The same gap down a column as across the columns.
-              className="flex min-w-0 flex-col gap-[1.6cqi] max-md:gap-5"
+              className="flex min-w-0 flex-col gap-[1.6cqi] max-md:gap-12"
               style={{ flex: `${WEIGHTS[index % WEIGHTS.length]} 1 0%` }}
             >
               {lane.map((card) => (

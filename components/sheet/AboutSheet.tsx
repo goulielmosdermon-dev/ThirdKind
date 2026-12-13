@@ -128,7 +128,7 @@ function TeamPortrait({
         >
           <motion.div
             variants={copy}
-            className="flex flex-col items-start p-[clamp(0.85rem,1.8cqi,1.35rem)] pb-[clamp(2rem,4cqi,3.5rem)] pl-[clamp(2rem,4cqi,3.5rem)] text-white"
+            className="flex flex-col items-start p-[clamp(2rem,4cqi,3.5rem)] text-white"
           >
             <span className="block overflow-hidden pt-[0.12em] pb-[0.05em]">
               <motion.span

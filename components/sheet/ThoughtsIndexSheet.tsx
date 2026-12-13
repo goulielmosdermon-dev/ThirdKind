@@ -92,7 +92,7 @@ function MobileArticleRow({ article }: { article: Article }) {
         />
       )}
       <span
-        className={`absolute inset-x-0 bottom-0 block pt-6 pr-12 pb-[clamp(2rem,4cqi,3.5rem)] pl-[clamp(2rem,4cqi,3.5rem)] ${
+        className={`absolute inset-x-0 bottom-0 block p-[clamp(2rem,4cqi,3.5rem)] ${
           isLightCover(article.coverImage) ? 'text-ink' : 'text-white'
         }`}
       >

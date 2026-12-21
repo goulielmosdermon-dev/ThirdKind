@@ -42,7 +42,7 @@
   pointer-events: none;
   background-size: 256px 256px;
   mix-blend-mode: overlay;
-  opacity: 0.34;
+  opacity: 0.1;
   animation: grainJump 0.42s steps(1) infinite;
 }
 

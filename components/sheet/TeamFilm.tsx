@@ -9,13 +9,12 @@ import styles from './TeamFilm.module.css';
 
 const teamGrain: FilmGrainOptions = {
   stock: '500T',
-  // Heavier than the stock's own: the grain should read as part of the
-  // look, not a texture you have to look for.
-  grainStrength: [0.62, 0.55, 0.7],
-  // Scanned smaller than 16 mm so each crystal is big enough to see on a
-  // Retina screen, where a Super 35 crystal falls below a single pixel.
-  gauge: 8000,
-  softness: 1,
+  // Half the earlier strength: a light grain that sits under the footage.
+  grainStrength: [0.15, 0.125, 0.175],
+  // Scanned as 16 mm so the grain reads on a Retina screen, where a Super 35
+  // crystal falls below a single pixel.
+  gauge: 10260,
+  softness: 2,
 };
 
 export function TeamFilm({

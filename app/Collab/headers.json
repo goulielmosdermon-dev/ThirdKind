@@ -52,5 +52,11 @@
     "w": 3840,
     "h": 2160,
     "alt": "Πρόγραμμα «Σπίτι μου ΙΙΙ». A tennis ball, keys, and a phone on a blue court above the CrediaBank logo."
+  },
+  "dyania": {
+    "src": "/dyania/header.gif",
+    "w": 1920,
+    "h": 768,
+    "alt": "Dyania"
   }
 }

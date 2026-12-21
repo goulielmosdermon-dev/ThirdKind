@@ -1,0 +1,12 @@
+{
+  "name": "thirdkind",
+  "interface": { "displayName": "ThirdKind" },
+  "plugins": [
+    {
+      "name": "thirdkind-crm",
+      "source": { "source": "local", "path": "./thirdkind-crm" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

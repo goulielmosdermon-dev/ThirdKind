@@ -25,10 +25,12 @@ export function ReferenceGallery({
   images,
   headingId,
   heading = 'References',
+  intro,
 }: {
   images: ReferenceImage[];
   headingId: string;
   heading?: string;
+  intro?: string;
 }) {
   const [view, setView] = useState<'grid' | 'stack'>('grid');
   const [selected, setSelected] = useState<ReferenceImage | null>(null);
@@ -50,6 +52,9 @@ export function ReferenceGallery({
     <>
       <div className="collab-reference-heading">
         <h2 id={headingId}>{heading}</h2>
+        {intro ? (
+          <p className="collab-copy collab-reference-intro">{intro}</p>
+        ) : null}
         <div
           className="collab-view-controls"
           role="group"

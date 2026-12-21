@@ -1,0 +1,15 @@
+{
+  "name": "thirdkind-crm",
+  "version": "1.0.0",
+  "description": "Works with the private ThirdKind CRM: letters, kind follow-ups, research and scheduling in Gmail.",
+  "author": { "name": "ThirdKind" },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "ThirdKind CRM",
+    "shortDescription": "Letters and kind follow-ups",
+    "developerName": "ThirdKind",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"]
+  }
+}

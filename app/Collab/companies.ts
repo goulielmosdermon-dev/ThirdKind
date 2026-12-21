@@ -16,6 +16,10 @@ export type Company = {
   id: string;
   name: string;
   quote: string[];
+  plainProposal?: boolean;
+  proposalHeading?: string;
+  referencesHeading?: string;
+  referencesIntro?: string;
   proposalImage?: Plate;
   closingImage?: Plate;
   budgetVideo?: { src: string; width: number; height: number };

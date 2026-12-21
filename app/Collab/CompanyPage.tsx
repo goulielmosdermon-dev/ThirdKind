@@ -1,4 +1,6 @@
 import Image from 'next/image';
+
+import { Reveal } from '../2000/Reveal';
 import type { ReactNode } from 'react';
 
 import { SlideUp } from './SlideUp';
@@ -11,10 +13,17 @@ import type { Company } from './companies';
 
 export function CompanyPage({
   company,
+  afterProposal,
+  whySection,
   beforeReferences,
+  afterReferences,
 }: {
   company: Company;
+  afterProposal?: ReactNode;
+  /** Replaces the default WHY section. */
+  whySection?: ReactNode;
   beforeReferences?: ReactNode;
+  afterReferences?: ReactNode;
 }) {
   const hero = headers[company.id as keyof typeof headers];
   const cleanCopy = (copy: string) => copy.replace(/\s*[—–]\s*/g, ', ');
@@ -50,22 +59,39 @@ export function CompanyPage({
         className="collab-section collab-proposal"
         aria-label="Our proposal"
       >
-        <blockquote>
-          <span className="collab-quote-mark" aria-hidden="true">
-            “
-          </span>
-          {company.quote.map((paragraph, index) => (
-            <p key={index}>{cleanCopy(paragraph)}</p>
-          ))}
-          <span
-            className="collab-quote-mark collab-quote-close"
-            aria-hidden="true"
-          >
-            ”
-          </span>
-        </blockquote>
+        {company.plainProposal ? (
+          <div className="collab-proposal-plain">
+            {company.proposalHeading ? (
+              <h2>
+                <Reveal
+                  lines={[company.proposalHeading]}
+                  className="collab-proposal-heading"
+                />
+              </h2>
+            ) : null}
+            {company.quote.map((paragraph, index) => (
+              <p key={index}>{cleanCopy(paragraph)}</p>
+            ))}
+          </div>
+        ) : (
+          <blockquote>
+            <span className="collab-quote-mark" aria-hidden="true">
+              “
+            </span>
+            {company.quote.map((paragraph, index) => (
+              <p key={index}>{cleanCopy(paragraph)}</p>
+            ))}
+            <span
+              className="collab-quote-mark collab-quote-close"
+              aria-hidden="true"
+            >
+              ”
+            </span>
+          </blockquote>
+        )}
         {company.id === 'ag-design' ? <AgTeamGrid /> : null}
       </section>
+      {afterProposal}
       {company.proposalImage ? (
         <Image
           className="block h-auto w-full"
@@ -141,15 +167,16 @@ export function CompanyPage({
           ))}
         </section>
       ) : null}
-      {company.why ? (
-        <section
-          className="collab-section collab-why"
-          aria-labelledby={`${company.id}-why`}
-        >
-          <h2 id={`${company.id}-why`}>WHY</h2>
-          <p className="collab-copy">{company.why}</p>
-        </section>
-      ) : null}
+      {whySection ??
+        (company.why ? (
+          <section
+            className="collab-section collab-why"
+            aria-labelledby={`${company.id}-why`}
+          >
+            <h2 id={`${company.id}-why`}>WHY</h2>
+            <p className="collab-copy">{company.why}</p>
+          </section>
+        ) : null)}
       {beforeReferences}
       {company.references.length ? (
         <section
@@ -160,9 +187,12 @@ export function CompanyPage({
             key={company.id}
             images={company.references}
             headingId={`${company.id}-references`}
+            heading={company.referencesHeading}
+            intro={company.referencesIntro}
           />
         </section>
       ) : null}
+      {afterReferences}
       {company.process?.length ? (
         <section
           className="collab-section"

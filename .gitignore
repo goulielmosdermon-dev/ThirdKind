@@ -47,3 +47,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private CRM data: contacts, drafts, local database
+/ThirdKind-CRM/private/
+
+# private leads: names, emails, phone numbers
+angelmatch*.txt
+/ThirdKind-CRM/Leads Images*/

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "thirdkind_crm": {
+      "url": "https://www.thirdkindcreative.com/CRM/api/mcp",
+      "bearer_token_env_var": "CRM_API_TOKEN"
+    }
+  }
+}

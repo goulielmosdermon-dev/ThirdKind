@@ -47,7 +47,7 @@ function tokenize(line: string) {
  * one the text is laid out in — which is how a whole block ended up inside a
  * single mask instead of one per line.
  */
-function group(p: HTMLElement, from: number) {
+function group(p: HTMLElement, from: number, stagger = STAGGER) {
   const words = Array.from(p.querySelectorAll<HTMLElement>('.w'));
   if (words.length === 0) return from;
 
@@ -76,7 +76,7 @@ function group(p: HTMLElement, from: number) {
     mover.className = 'ln__i';
     /* The stagger down the block, held in a variable so the state rule can
        add the run's own lag on top of it without overwriting it. */
-    mover.style.setProperty('--ln-delay', `${(from + i) * STAGGER}s`);
+    mover.style.setProperty('--ln-delay', `${(from + i) * stagger}s`);
     line.forEach((word, j) => {
       if (j > 0) mover.appendChild(document.createTextNode(' '));
       mover.appendChild(word);
@@ -93,10 +93,13 @@ export function Reveal({
   lines,
   className,
   state,
+  stagger = STAGGER,
 }: {
   lines: string[];
   className: string;
   state?: RevealState;
+  /** Seconds between one line and the next. */
+  stagger?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const controlled = state !== undefined;
@@ -116,7 +119,7 @@ export function Reveal({
       let index = 0;
       paragraphs.forEach((p, i) => {
         p.innerHTML = flat[i] ?? '';
-        index = group(p, index);
+        index = group(p, index, stagger);
       });
     };
 
@@ -162,7 +165,7 @@ export function Reveal({
       size.disconnect();
       clearTimeout(timer);
     };
-  }, [html, controlled]);
+  }, [html, controlled, stagger]);
 
   /* Controlled: the run owns the state, so write it straight to the DOM. */
   useEffect(() => {

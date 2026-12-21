@@ -17,6 +17,7 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "crm:import": "tsx ThirdKind-CRM/scripts/import.ts",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -43,6 +44,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
     "@playwright/test": "^1.62.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",

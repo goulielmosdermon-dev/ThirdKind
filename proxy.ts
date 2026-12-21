@@ -12,6 +12,13 @@ import type { NextRequest } from 'next/server';
  * redirected — to the gate, so the URL the brand was given stays in the bar.
  */
 export async function proxy(request: NextRequest) {
+  // The CRM lives at /CRM; people type it in lower case.
+  if (/^\/crm(\/|$)/.test(request.nextUrl.pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = url.pathname.replace(/^\/crm/, '/CRM');
+    return NextResponse.redirect(url);
+  }
+
   const slug = request.nextUrl.pathname.split('/')[1] ?? '';
   const brand = brands[slug];
   if (!brand) return NextResponse.next();
@@ -29,6 +36,8 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    '/crm/:path*',
+    '/crm',
     '/ZARA2000/:path*',
     '/ZARA2000',
     '/BV2000/:path*',

@@ -1,0 +1,776 @@
+.collab.dyania {
+  --dyania-section-padding: clamp(48px, 7vw, 112px);
+  /* The hand-drawn underline stroke, blue to mint. */
+  --dyania-rough: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='400' y2='0'%3E%3Cstop offset='0' stop-color='%237cc4ff'/%3E%3Cstop offset='1' stop-color='%23c8fdd9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M1 7 C 40 4.5, 80 8.6, 125 6.2 S 205 4.4, 250 7.4 S 330 5, 370 6.6 S 395 5.8, 399 6.4' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  font-weight: 400;
+}
+
+/* Selected text: mint highlight, near-black text. */
+.dyania ::selection {
+  background: #cdfddc;
+  color: #111317;
+}
+
+.dyania .collab-header {
+  height: auto;
+  aspect-ratio: 1920 / 768;
+}
+
+/* Phones: the header's wide strip would be a sliver, so it gets height and
+   the GIF crops to fill it. */
+@media (max-width: 760px) {
+  .dyania .collab-header {
+    aspect-ratio: auto;
+    height: 72svh;
+  }
+}
+
+.dyania .collab-hero-image {
+  object-position: center;
+}
+
+.dyania .collab-header h1 {
+  /* Their logo, all white, centred; the name stays as text for screen
+     readers but isn't painted. */
+  inset: 0;
+  margin: auto;
+  width: clamp(200px, 26vw, 420px);
+  height: auto;
+  aspect-ratio: 615 / 160;
+  background: url('/dyania/logo-white.png') center / contain no-repeat;
+  color: transparent;
+  mix-blend-mode: normal;
+  overflow: hidden;
+}
+
+.dyania .collab-proposal {
+  background: #0f1115;
+  color: #f2f4f7;
+  display: flex;
+  align-items: center;
+  min-height: 90svh;
+}
+
+.dyania .collab-proposal-plain {
+  /* Sized to the page, not its content: the heading's revealed lines don't
+     wrap, so a content-sized box would hold them at their old width and the
+     heading would never rewrap after a resize. */
+  width: 100%;
+  min-width: 0;
+  max-width: 1100px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.dyania .collab-proposal-plain h2 {
+  margin: 0;
+  font-weight: 400;
+}
+
+/* The heading reveals line by line as it scrolls into view, a beat slower
+   than body copy since the lines are big. */
+.dyania .collab-proposal-heading p {
+  margin: 0;
+  max-width: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.dyania .collab-proposal-heading .ln__i {
+  transition-duration: 0.9s;
+}
+
+/* "by dividing its communication into five parts." gets a hand-drawn
+   underline in a blue-to-mint gradient: one wavy stroke per line, laid by HeadingUnderline under the
+   underlined words of each line. It draws in left to right once its line
+   has risen. The masks get room below so they don't clip it. */
+.dyania .collab-proposal-heading .ln {
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+.dyania .collab-proposal-heading .ln__i {
+  position: relative;
+}
+
+.dyania .collab-proposal-heading .w.underline {
+  text-decoration: none;
+}
+
+.dyania .dyania-underline {
+  position: absolute;
+  bottom: -0.17em;
+  height: 0.22em;
+  background: var(--dyania-rough) center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+}
+
+.dyania .collab-proposal-heading[data-reveal='in'] .dyania-underline {
+  clip-path: inset(0 0 0 0);
+  transition-delay: calc(var(--ln-delay, 0s) + 0.7s);
+}
+
+.dyania :is(.collab-stories, .collab-why) {
+  padding-top: var(--dyania-section-padding);
+  text-align: center;
+}
+
+.dyania :is(.collab-stories, .collab-why) :is(h2, .collab-copy) {
+  margin-inline: auto;
+}
+
+.dyania .collab-story-heading {
+  justify-content: center;
+}
+
+/* Tone shifts (ToneShift): the people fade from dark to light, and the
+   ThirdKind close fades back to dark, taking the footer with it. */
+.dyania :is(.collab-character, .dyania-closing)[data-tone],
+.dyania .dyania-closing[data-tone] ~ .collab-footer {
+  transition:
+    background-color 0.9s ease,
+    color 0.9s ease;
+}
+
+.dyania :is(.collab-character, .dyania-closing)[data-tone='dark'],
+.dyania .dyania-closing[data-tone='dark'] ~ .collab-footer {
+  background: #0f1115;
+  color: #f2f4f7;
+}
+
+/* The page wrapper's bottom padding would show white under the dark
+   footer; the footer keeps that room itself instead. */
+.dyania .collab-company {
+  padding-bottom: 0;
+}
+
+.dyania .dyania-closing ~ .collab-footer {
+  padding-bottom: calc(clamp(48px, 7vw, 100.8px) + 64px);
+}
+
+.dyania :is(.collab-character, .dyania-closing)[data-tone='light'] {
+  background: #fff;
+  color: #000;
+}
+
+.dyania .dyania-service {
+  padding-top: var(--dyania-section-padding);
+  text-align: center;
+}
+
+.dyania .dyania-service :is(h2, .collab-copy) {
+  margin-inline: auto;
+}
+
+.dyania .dyania-rough-underline {
+  padding-bottom: 0.16em;
+  background: var(--dyania-rough) left bottom / 100% 0.22em no-repeat;
+}
+
+/* To sum up: the points in a left-aligned column, a dot in the gutter
+   beside the one being read (SummaryList), whose text turns light blue. */
+.dyania .dyania-sum {
+  position: relative;
+  max-width: 760px;
+  margin: 1.4em auto 0;
+  padding: 0 0 0 2.2em;
+  text-align: left;
+}
+
+.dyania .dyania-sum ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dyania .dyania-sum li {
+  padding: 0.7em 0;
+  transition: color 0.5s ease;
+}
+
+.dyania .dyania-sum li[aria-current] {
+  color: var(--point);
+}
+
+.dyania .dyania-sum-dot {
+  position: absolute;
+  top: -0.3em;
+  left: 0.2em;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: #7cc4ff;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.5s ease,
+    opacity 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dyania .dyania-sum-dot,
+  .dyania .dyania-sum li {
+    transition: none;
+  }
+}
+
+.dyania .collab-character {
+  padding-bottom: var(--dyania-section-padding);
+  text-align: center;
+}
+
+.dyania .dyania-people-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+  .dyania .dyania-people-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.dyania .collab-character :is(h2, .collab-copy) {
+  margin-inline: auto;
+}
+
+.dyania .collab-reference-section {
+  padding: var(--dyania-section-padding) 0;
+}
+
+.dyania .collab-reference-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0;
+  padding-bottom: var(--dyania-section-padding);
+  padding-inline: var(--collab-gutter);
+  text-align: center;
+}
+
+.dyania .collab-reference-heading h2 {
+  grid-column: 2;
+  margin: 0;
+}
+
+.dyania .collab-view-controls {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.dyania .collab-reference-intro {
+  grid-column: 1 / -1;
+  margin: 0.8em auto 0;
+}
+
+.dyania .collab-reference-grid {
+  gap: 0;
+}
+
+.dyania .collab-cost-book :is(h2, .collab-cost-book-list) {
+  margin-inline: auto;
+}
+
+.dyania :is(.collab-cost-book h2, .collab-footer) {
+  text-align: center;
+}
+
+.dyania .collab-reference-grid[data-view='grid'] img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .dyania .collab-reference-grid[data-view='grid'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dyania .collab-view-controls {
+    grid-column: 2;
+    justify-self: center;
+  }
+}
+
+/* Five parts: a pinned section that slides each part in from the right,
+   then assembles all of them into one row. */
+.dyania .dyania-parts {
+  position: relative;
+  height: calc((var(--steps) + 1) * 100svh);
+  background: #0f1115;
+  color: #f2f4f7;
+}
+
+.dyania .dyania-parts-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.dyania .dyania-parts {
+  --parts-column: calc(50vw - 2 * var(--collab-gutter));
+  --parts-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dyania .dyania-parts-slide {
+  position: absolute;
+  inset: 0 50% 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 var(--collab-gutter);
+  text-align: left;
+  pointer-events: none;
+}
+
+.dyania .dyania-parts-slide :is(h2, .collab-copy) {
+  max-width: var(--parts-column);
+  margin-inline: 0;
+}
+
+.dyania .dyania-parts-body p {
+  margin: 0;
+}
+
+/* Heading first, then the body line by line: both are the site's masked
+   line reveal (globals.css [data-reveal]), nothing slides sideways. */
+.dyania .dyania-parts-title {
+  --reveal-lag: 0.15s;
+}
+
+.dyania
+  :is(.dyania-parts-slide[data-state='in'], .dyania-why)
+  .dyania-parts-body {
+  --reveal-lag: 0.35s;
+}
+
+/* Each part's image fills the right half and reveals with it: the mask
+   opens upward, like the text lines, then closes quickly as it leaves. */
+.dyania .dyania-parts-media {
+  position: absolute;
+  inset: 0 0 0 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--dyania-section-padding) var(--collab-gutter);
+  pointer-events: none;
+}
+
+.dyania .dyania-parts-media img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 2 * var(--dyania-section-padding));
+}
+
+/* The frame is the image's clip for its reveal. */
+.dyania .dyania-parts-frame {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 0.8s var(--parts-ease),
+    transform 0.8s var(--parts-ease);
+}
+
+.dyania .dyania-parts-media[data-state='in'] .dyania-parts-frame {
+  transition-delay: 0.15s;
+}
+
+.dyania .dyania-parts-media[data-state='below'] .dyania-parts-frame {
+  clip-path: inset(100% 0 0 0);
+  transform: translateY(6%);
+}
+
+.dyania .dyania-parts-media[data-state='above'] .dyania-parts-frame {
+  clip-path: inset(0 0 100% 0);
+  transition-duration: 0.3s;
+  transition-delay: 0s;
+}
+
+/* Snappier than the site's default 1.15s reveal. */
+.dyania :is(.dyania-parts-slide, .dyania-why) .ln__i {
+  transition-duration: 0.6s;
+}
+
+/* Leaving is quicker and all at once, so the next part never arrives on top
+   of the last one. */
+.dyania
+  :is(
+    .dyania-parts-slide[data-state='above'],
+    .dyania-why-sentence[data-state='above']
+  )
+  .ln__i {
+  transition-duration: 0.3s;
+  transition-delay: 0s;
+}
+
+@media (max-width: 760px) {
+  .dyania .dyania-parts {
+    --parts-column: calc(100vw - 2 * var(--collab-gutter));
+  }
+
+  .dyania .dyania-parts-slide {
+    right: 0;
+  }
+
+  .dyania .dyania-parts-media {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dyania .dyania-parts-frame {
+    transition: none;
+  }
+}
+
+/* WHY: pinned like the five parts. WHY stays put on the left, the sentences
+   swap under it, and the fingerprint canvas spans the frame behind (it paints
+   the background too), with the print in the right half. */
+.dyania .dyania-why {
+  position: relative;
+  height: calc((var(--steps) * var(--step-size) + 1) * 100svh);
+  background: #0f1115;
+  color: #f2f4f7;
+}
+
+.dyania .dyania-why-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.dyania .dyania-why-shape {
+  position: absolute;
+  inset: 0;
+}
+
+.dyania .dyania-why-text {
+  position: absolute;
+  inset: 0 50% 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 var(--collab-gutter);
+}
+
+.dyania .dyania-why-text :is(h2, .collab-copy) {
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* WHY, circled by hand. The title shrinks to its word so the loop can sit
+   around it, overshooting a little like a quick pen stroke. */
+.dyania .dyania-why-text h2 {
+  position: relative;
+  width: fit-content;
+}
+
+.dyania .dyania-why-circle {
+  position: absolute;
+  inset: -38% -30% -42% -26%;
+  width: calc(100% + 56%);
+  height: calc(100% + 80%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.dyania .dyania-why-circle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.5s;
+}
+
+.dyania .dyania-why-text h2[data-reveal='in'] .dyania-why-circle path {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dyania .dyania-why-circle path {
+    transition: none;
+  }
+}
+
+/* The sentences share one spot under the title; tall enough for the
+   longest at four lines. */
+.dyania .dyania-why-sentences {
+  position: relative;
+  height: calc(4 * 1.2 * clamp(24px, 2.7vw, 40px));
+}
+
+.dyania .dyania-why-sentence {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.dyania .dyania-fingerprint {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 760px) {
+  .dyania .dyania-why-text {
+    inset: 0;
+    justify-content: flex-start;
+    padding-top: var(--dyania-section-padding);
+  }
+
+  .dyania .dyania-why-shape {
+    inset: 26% 0 0;
+  }
+}
+
+/* Cursor: a green dot with a trail (CursorTrail). The canvas only exists
+   for a mouse; the native cursor is hidden only once it's running. */
+.dyania-cursor-trail {
+  /* A popover (see CursorTrail): undo the browser's popover box. */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+html.dyania-cursor,
+html.dyania-cursor * {
+  cursor: none !important;
+}
+
+/* References: heading and intro over a two-row strip running in opposite
+   directions (the Wellness page's ReferenceStrip). */
+.dyania .dyania-references {
+  padding-bottom: clamp(32px, 4vw, 64px);
+  text-align: center;
+}
+
+.dyania .dyania-references :is(h2, .collab-copy) {
+  margin-inline: auto;
+}
+
+.dyania .dyania-sum-section {
+  padding-bottom: 0;
+}
+
+/* The result: taller, opening the dark close, with the line map under the
+   copy. */
+.dyania .dyania-result {
+  min-height: 100svh;
+  padding-block: var(--dyania-section-padding);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dyania .dyania-graph {
+  width: 100%;
+  max-width: 1200px;
+  margin: clamp(40px, 6vw, 96px) auto 0;
+  overflow-x: auto;
+  color: #f2f4f7;
+}
+
+.dyania .dyania-graph svg {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+  overflow: visible;
+}
+
+.dyania .dyania-graph text {
+  fill: currentColor;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.dyania .dyania-graph-caps {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dyania .dyania-graph-big {
+  font-size: 21px !important;
+  text-transform: none;
+}
+
+.dyania .dyania-graph-dim {
+  fill-opacity: 0.6;
+}
+
+.dyania .dyania-graph-line {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s);
+}
+
+.dyania .dyania-graph-stop {
+  fill: #fff;
+  stroke: #0f1115;
+  stroke-width: 3;
+}
+
+.dyania .dyania-graph-node,
+.dyania .dyania-graph-end {
+  fill: #0f1115;
+  stroke-width: 3.5;
+}
+
+.dyania .dyania-graph-node {
+  stroke: #fff;
+}
+
+.dyania :is(.dyania-graph-stop, .dyania-graph-node, .dyania-graph-end),
+.dyania .dyania-graph-label {
+  opacity: 0;
+  transition: opacity 0.5s ease var(--d, 0s);
+}
+
+.dyania .dyania-graph svg[data-shown] .dyania-graph-line {
+  stroke-dashoffset: 0;
+}
+
+.dyania
+  .dyania-graph
+  svg[data-shown]
+  :is(
+    .dyania-graph-stop,
+    .dyania-graph-node,
+    .dyania-graph-end,
+    .dyania-graph-label
+  ) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dyania .dyania-graph :is(*) {
+    transition: none !important;
+  }
+}
+
+/* ThirdKind. links to the main site. On hover it grows a little and its
+   white gives way to a soft gradient in the page's colours, drifting slowly. */
+.dyania .dyania-tk-link {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(
+    100deg,
+    #7cc4ff,
+    #c8fdd9,
+    #8f9bff,
+    #ffc6ec,
+    #7cc4ff
+  );
+  background-size: 300% 100%;
+  background-position: 0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.5s ease;
+}
+
+.dyania .dyania-tk-link {
+  position: relative;
+}
+
+/* "Visit site ↗", off the word's top-right corner, on hover. */
+.dyania .dyania-tk-visit {
+  position: absolute;
+  left: 100%;
+  bottom: 88%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin-left: 0.15em;
+  color: #f2f4f7;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.dyania .dyania-tk-visit svg {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.dyania .dyania-tk-link:is(:hover, :focus-visible) .dyania-tk-visit {
+  opacity: 1;
+  transform: none;
+}
+
+.dyania .dyania-tk-link:is(:hover, :focus-visible) {
+  transform: scale(1.08);
+  color: transparent;
+  animation: dyania-tk-drift 6s linear infinite;
+}
+
+@keyframes dyania-tk-drift {
+  to {
+    background-position: 150% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dyania .dyania-tk-link:is(:hover, :focus-visible) {
+    transform: none;
+    animation: none;
+  }
+}
+
+/* The graph has a desktop layout and a vertical one for phones. */
+.dyania .dyania-graph svg.dyania-graph-mobile {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .dyania .dyania-graph {
+    overflow: visible;
+  }
+
+  .dyania .dyania-graph svg.dyania-graph-desktop {
+    display: none;
+  }
+
+  .dyania .dyania-graph svg.dyania-graph-mobile {
+    display: block;
+    min-width: 0;
+  }
+
+  .dyania .dyania-graph-mobile text {
+    font-size: 13px;
+  }
+
+  .dyania .dyania-graph-mobile .dyania-graph-big {
+    font-size: 17px !important;
+  }
+
+  .dyania .dyania-graph-mobile .dyania-graph-line {
+    stroke-width: 4.5;
+  }
+}

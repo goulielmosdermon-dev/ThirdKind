@@ -1,0 +1,993 @@
+.root {
+  --line: #e2e2e2;
+  --soft: #767676;
+  min-height: 100dvh;
+  background: #fff;
+  color: #000;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.root button,
+.root input,
+.root select,
+.root textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+.root button,
+.root select,
+.root summary {
+  cursor: pointer;
+}
+.root button:disabled {
+  color: #a3a3a3;
+  cursor: default;
+}
+.root :focus-visible {
+  outline: 1.5px solid #000;
+  outline-offset: 2px;
+}
+.root a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Outranks the reset above. */
+.root .soft,
+.soft {
+  color: var(--soft);
+}
+.grow {
+  flex: 1;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #fff;
+}
+.top,
+.tabs,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px 20px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  min-height: 46px;
+  flex-wrap: wrap;
+}
+.top {
+  justify-content: center;
+  padding: 27px 40px;
+}
+.top .icon {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 4px;
+}
+.tabs {
+  min-height: 38px;
+}
+/* The filters in use, each opening its own settings. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.filter {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 8px;
+  border: 1px solid #000;
+}
+.filter .menu > summary {
+  color: #000;
+}
+.filterEdit {
+  display: grid;
+  gap: 8px;
+  width: 240px;
+}
+.filterEdit input:not([type='checkbox']),
+.filterEdit select {
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+.filterEdit .check {
+  padding: 0;
+}
+.filterRange {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+/* What can be done with the people selected: rises from the foot of the page. */
+.actions {
+  position: fixed;
+  z-index: 15;
+  left: 50%;
+  bottom: 24px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  background: #fff;
+  border: 1px solid #000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(100% + 24px));
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    visibility 0s 0.45s;
+}
+.actions[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+.actions .menu > div {
+  top: auto;
+  bottom: calc(100% + 18px);
+  max-height: min(340px, 60vh);
+}
+.actions[data-open='true'] ~ .toast {
+  bottom: 86px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .actions {
+    transition: none;
+  }
+}
+.root .tab {
+  white-space: nowrap;
+  color: var(--soft);
+  text-decoration: none !important;
+}
+.root .tab:hover {
+  color: #000;
+}
+.root .tab[aria-current='true'],
+.root .tab[aria-pressed='true'] {
+  color: #000;
+  box-shadow: 0 1px 0 #000;
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.search {
+  width: 130px;
+  border-bottom: 1px solid var(--line) !important;
+}
+.button {
+  border: 1px solid #000 !important;
+  padding: 5px 12px !important;
+  white-space: nowrap;
+}
+.button:hover:not(:disabled),
+.primary {
+  background: #000 !important;
+  color: #fff !important;
+}
+.button:disabled {
+  border-color: var(--line) !important;
+  background: none !important;
+  color: #a3a3a3 !important;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  min-width: 1180px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--soft);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.table td {
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.table td + td,
+.table th + th {
+  border-left: 1px solid var(--line);
+}
+.table tr[data-picked='true'] td {
+  background: #fafafa;
+}
+.table input:not([type='checkbox']) {
+  width: 100%;
+}
+.name {
+  text-align: left;
+}
+/* The name, and a button that copies it with the role and company. */
+.nameRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.root .copy {
+  flex: none;
+  padding: 3px;
+  margin: 0 -3px 0 0;
+  line-height: 0;
+  color: var(--soft);
+}
+.root .copy:hover {
+  color: #000;
+}
+.email {
+  user-select: all;
+}
+.name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.draft textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  field-sizing: content;
+  min-height: 1.45em;
+  max-height: 168px;
+}
+.draft textarea:focus {
+  max-height: none;
+}
+.draft .subject {
+  margin-bottom: 3px;
+  font-weight: 500;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 5px;
+  color: var(--soft);
+  font-size: 11.5px;
+}
+.meta button,
+.link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.alert {
+  color: #a31515;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tag {
+  padding: 1px 7px;
+  white-space: nowrap;
+  font-size: 11.5px;
+}
+.menu {
+  position: relative;
+}
+.menu > summary {
+  list-style: none;
+  color: var(--soft);
+}
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+.menu > div {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 210px;
+  max-height: 340px;
+  overflow: auto;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #000;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  cursor: pointer;
+}
+.root input[type='checkbox'] {
+  accent-color: #000;
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.panel {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 0 auto;
+  width: min(500px, 100vw);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border-left: 1px solid #000;
+  padding: 18px 22px 60px;
+}
+.wide {
+  width: min(760px, 100vw);
+}
+.panel h2,
+.panel h3 {
+  font-family: inherit;
+}
+.panel h2 {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.panel h3 {
+  font-weight: 500;
+  margin: 26px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.field {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 12px;
+  padding: 4px 0;
+  align-items: baseline;
+}
+.field > span {
+  color: var(--soft);
+}
+.field input:not([type='checkbox']),
+.field textarea,
+.field select {
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+.field textarea {
+  resize: vertical;
+  field-sizing: content;
+  min-height: 3em;
+}
+.entry {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.entry p,
+.body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+.files img,
+.files a {
+  display: block;
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+.files select {
+  width: 100%;
+  margin-top: 3px;
+  font-size: 11.5px;
+}
+.prompt {
+  border: 1px solid #000;
+  padding: 12px;
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+.toast {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+  background: #000;
+  color: #fff;
+  padding: 9px 16px;
+  max-width: min(560px, 90vw);
+}
+.root .toast button {
+  color: #fff;
+  border-color: #fff;
+  margin-left: 10px;
+}
+.gate {
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 20vh 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gate h1 {
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 500;
+}
+.gate input {
+  border-bottom: 1px solid #000;
+  padding: 6px 0;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100dvh;
+  overflow: auto;
+  padding-bottom: 24px;
+  border-right: 1px solid var(--line);
+}
+/* Stays in view with its +, however long the list under it is. */
+.group {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 0 20px;
+  background: #fff;
+}
+.root .group button {
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  line-height: 1;
+  text-align: center;
+}
+.apart {
+  padding-top: 14px;
+}
+.root .place {
+  display: block;
+  width: 100%;
+  padding: 4px 20px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--soft);
+}
+.root .place:hover,
+.root .place[aria-current='true'] {
+  color: #000;
+}
+.root .place[aria-current='true'] {
+  box-shadow: inset 2px 0 0 #000;
+}
+.root .renaming {
+  color: #000;
+  outline: none;
+  box-shadow: inset 0 -1px 0 #000;
+}
+.renameNote {
+  padding: 2px 20px 4px;
+}
+.main {
+  min-width: 0;
+  /* Keeps the last rows clear of the selection bar. */
+  padding-bottom: 96px;
+}
+.step {
+  color: #000;
+  margin-bottom: 3px;
+}
+.sheetRow {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+/* A batch's letters: its name, how many, and the people once opened. */
+.root .folder {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.root .folder[aria-expanded='true'] {
+  color: #000;
+}
+.root .inside {
+  padding-left: 32px;
+}
+.unfinished {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #f0a040;
+  vertical-align: middle;
+}
+.clip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.desk {
+  background: #f4f4f4;
+  min-width: 0;
+}
+/* The tools, and anything wrong with the letter, stay in view together. */
+.toolbox {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.letterHead {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 110px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.root .letterTitle {
+  width: 100%;
+  margin: 0;
+  font-family: inherit;
+  letter-spacing: normal;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+.letterTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 20px;
+}
+.letterClose {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+}
+.letterAlert {
+  padding: 8px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+/* Stays in the bottom right corner while the pages scroll. */
+.letterFoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: 24px 20px 18px;
+  pointer-events: none;
+}
+/* A4 pages, one under another, with the letter running over them. */
+/* Its own layout, so the blocks above only move what is on these pages. */
+.pages {
+  display: flow-root;
+  --sheet: 297mm;
+  --edge: 50mm;
+  --between: 8mm;
+  --pitch: calc(var(--sheet) + var(--between));
+  position: relative;
+  width: 210mm;
+  height: calc(var(--count) * var(--pitch) - var(--between));
+  margin: 28px auto 0;
+  /* The blocks that shape the last page reach below it. */
+  overflow: clip;
+}
+
+.paper {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  box-sizing: border-box;
+  height: var(--sheet);
+  background: #fff;
+  border: 1px solid var(--line);
+}
+/* The column and type of the letters already sent. */
+.sheet {
+  box-sizing: border-box;
+  position: relative;
+  min-height: 100%;
+  padding: var(--edge) 55mm;
+  /* Greek is set in Plantin where it is installed, otherwise Georgia. */
+  font-family:
+    var(--font-letter), 'Plantin MT Light', 'PlantinMT-Light', 'Plantin MT',
+    'Plantin MT Std', Georgia, serif;
+  font-weight: 400;
+  font-size: 12pt;
+  line-height: 15pt;
+  overflow-wrap: break-word;
+}
+/* Keeps lines off the foot of a page, the gap, and the head of the next. */
+.open,
+.shut {
+  float: left;
+  clear: both;
+  width: 0;
+  height: calc(var(--sheet) - 2 * var(--edge));
+}
+.open[data-first='true'] {
+  height: calc(var(--sheet) - var(--edge));
+}
+.shut {
+  width: 100%;
+  height: calc(2 * var(--edge) + var(--between));
+}
+.sheet b,
+.sheet strong {
+  font-weight: 700;
+}
+.sheet:focus {
+  outline: none;
+}
+.sheet p,
+.sheet div {
+  margin: 0 0 12pt;
+  min-height: 15pt;
+}
+
+@media (max-width: 760px) {
+  .bar {
+    position: static;
+  }
+  .top,
+  .tabs,
+  .actions {
+    padding: 10px 20px;
+  }
+  .shell {
+    display: block;
+  }
+  .side {
+    position: static;
+    height: auto;
+    max-height: 40vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .letterHead {
+    padding: 20px;
+  }
+  .letterClose,
+  .letterFoot {
+    position: static;
+  }
+  .sheet {
+    width: auto;
+    min-height: 70vh;
+    margin: 0;
+    padding: 24px 20px;
+  }
+}
+/* An image in a letter, and the frame around it once clicked. */
+.sheet img {
+  max-width: 100%;
+  max-height: calc(var(--sheet) - 2 * var(--edge) - 6mm);
+  height: auto;
+  object-fit: contain;
+  object-position: left top;
+  vertical-align: top;
+}
+/* The frame already says it is selected. */
+.sheet img::selection {
+  background: transparent;
+}
+.sheet > img {
+  margin-bottom: 12pt;
+}
+.frame {
+  position: absolute;
+  border: 1px solid #000;
+  pointer-events: none;
+}
+.frame span {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 11px;
+  height: 11px;
+  background: #000;
+  cursor: nwse-resize;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* A letter over the table: it rises from the foot of the page. */
+.over {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 35%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.window {
+  position: absolute;
+  inset: 28px 28px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #f4f4f4;
+  transform: translateY(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.window:focus {
+  outline: none;
+}
+.over[data-open='true'] .shade {
+  opacity: 1;
+}
+.over[data-open='true'] .window {
+  transform: none;
+}
+@media (max-width: 800px) {
+  .window {
+    inset: 12px 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .shade {
+    transition: none;
+  }
+}
+.root .letterCell {
+  padding: 6px 0;
+  text-align: center;
+}
+.letterCell button {
+  padding: 2px 8px;
+}
+.icon svg,
+.letterCell svg,
+.folders svg {
+  display: block;
+  flex: none;
+}
+.hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Letters as pages: folders along the top, then the first page of each. */
+.gallery {
+  padding: 20px;
+}
+.folders,
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px 24px;
+}
+.folders {
+  margin-bottom: 32px;
+}
+.root .folders button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.root .folders button:hover,
+.root .folders button[aria-pressed='true'] {
+  border-color: #000;
+}
+.folders span:last-child {
+  margin-left: auto;
+}
+.cards {
+  gap: 28px 24px;
+}
+.pickAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+.slot {
+  position: relative;
+  min-width: 0;
+}
+/* Over the corner of the page, with room around it to click. */
+.pick {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  padding: 10px;
+  cursor: pointer;
+}
+.pick input {
+  display: block;
+}
+.slot[data-picked='true'] .thumb {
+  border-color: #000;
+  outline: 1px solid #000;
+}
+.root .card {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.card > span {
+  display: block;
+}
+/* A batch's logos. The whole area takes files, so it fills the page. */
+.logos {
+  min-height: 60vh;
+  outline: 1px dashed transparent;
+  outline-offset: 8px;
+}
+.logos[data-over='true'] {
+  outline-color: #000;
+}
+.logoTools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.logoTools .pickAll {
+  margin: 0;
+}
+.root .logo {
+  display: block;
+  text-decoration: none;
+}
+.logo > span {
+  display: block;
+}
+.logo > span:first-child {
+  aspect-ratio: 3 / 2;
+  margin-bottom: 9px;
+  padding: 32px;
+  border: 1px solid var(--line);
+}
+.logo:hover > span:first-child,
+.slot[data-picked='true'] .logo > span:first-child {
+  border-color: #000;
+}
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* An A4 page drawn small: the sheet keeps its real size and is scaled. */
+.thumb {
+  container-type: inline-size;
+  aspect-ratio: 210 / 297;
+  overflow: hidden;
+  margin-bottom: 9px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.card:hover .thumb,
+.card:focus-visible .thumb {
+  border-color: #000;
+}
+.thumb .pages {
+  margin: 0;
+  transform-origin: 0 0;
+  transform: scale(calc(tan(atan2(100cqw, 210mm))));
+}
+.thumb .paper {
+  border: 0;
+}
+.thumb .sheet {
+  display: block;
+}
+@media print {
+  .noprint {
+    display: none !important;
+  }
+  .shell {
+    display: block;
+  }
+  /* With a letter open over the table, only the letter is printed. */
+  .shell:has(> .over) > :not(.over),
+  .shade {
+    display: none !important;
+  }
+  .over,
+  .window {
+    position: static;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    transform: none;
+  }
+  .desk {
+    background: none;
+    padding: 0;
+    overflow: visible;
+  }
+  .pages {
+    overflow: visible;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+  .paper {
+    display: none;
+  }
+  .sheet {
+    min-height: 0;
+    padding: 0;
+  }
+  /* The printer breaks the pages itself, at the same lines. */
+  .open,
+  .shut {
+    display: none;
+  }
+  .sheet p {
+    orphans: 1;
+    widows: 1;
+  }
+}

@@ -142,7 +142,7 @@ export default function Page() {
                 </h2>
                 <p className="collab-copy">
                   We help you communicate effectively to the right audiences, in
-                  order to build trust, increase customer lifetime value and
+                  order to build trust, increase customer lifetime value,
                   customer conversion, and be top of mind in your market.
                 </p>
               </div>

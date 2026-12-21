@@ -141,9 +141,9 @@ export default function Page() {
                   </a>
                 </h2>
                 <p className="collab-copy">
-                  The way brands talk is changing, and companies and
-                  organizations don’t just need to embrace creativity beyond the
-                  status quo. They have to.
+                  We help you communicate effectively to the right audiences, in
+                  order to build trust, increase customer lifetime value and
+                  customer conversion, and be top of mind in your market.
                 </p>
               </div>
               <ReferenceStrip

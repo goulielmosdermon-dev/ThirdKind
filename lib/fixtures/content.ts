@@ -922,7 +922,7 @@ const aboutSections: AboutSection[] = [
       headline: 'Give first.',
       body: [
         'When a business has genuine intentions to inspire and entertain, to provide value through its communication, it will build stronger relationships and invite more customers.',
-        'At ThirdKind, we help you communicate effectively to the right audiences, in order to build trust, increase customer lifetime value, customer conversion, and be top of mind in your market.',
+        'At ThirdKind, we help extraordinary businesses communicate effectively to the right audiences, in order to build trust, increase customer lifetime value, customer conversion, and be top of mind in their market.',
       ],
     },
     services: [

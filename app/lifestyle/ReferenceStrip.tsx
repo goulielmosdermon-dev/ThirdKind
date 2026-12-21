@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import styles from './lifestyle.module.css';
 
@@ -11,12 +11,30 @@ export function ReferenceStrip({
   title,
   images,
   singleRow = false,
+  lazy = false,
 }: {
   title: string;
   images: { src: string; alt: string; video?: string }[];
   singleRow?: boolean;
+  /** Load the frames only once the strip is close to the screen, so a long
+   *  page doesn't spend its bandwidth on a strip far below. */
+  lazy?: boolean;
 }) {
   const stripRef = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(!lazy);
+
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (near || !strip) return;
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setNear(true);
+      },
+      { rootMargin: '100% 0px' },
+    );
+    watch.observe(strip);
+    return () => watch.disconnect();
+  }, [near]);
   const midpoint = Math.ceil(images.length / 2);
   const rows = singleRow
     ? [images]
@@ -108,7 +126,7 @@ export function ReferenceStrip({
               >
                 {row.map(({ src, alt, video }) => (
                   <li key={src}>
-                    {video ? (
+                    {!near ? null : video ? (
                       <video
                         src={video}
                         poster={src}

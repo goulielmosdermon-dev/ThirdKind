@@ -98,6 +98,7 @@ export default function Page() {
             <ReferenceStrip
               title="Not another corporate health video"
               images={references}
+              lazy
             />
             <ToneShift
               className="dyania-closing"
@@ -149,6 +150,7 @@ export default function Page() {
                 title="Behind the scenes"
                 images={btsImages}
                 singleRow
+                lazy
               />
               <section
                 className="collab-section dyania-service dyania-sum-section"

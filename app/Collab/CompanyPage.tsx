@@ -42,6 +42,20 @@ export function CompanyPage({
             priority
             unoptimized
           />
+        ) : 'video' in hero ? (
+          // A looping header is a video, not a GIF: same picture at a
+          // fraction of the weight, with its first frame shown at once.
+          <video
+            className="collab-hero-image collab-hero-video"
+            src={hero.video}
+            poster={hero.src}
+            aria-label={hero.alt}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
         ) : (
           <Image
             className="collab-hero-image"

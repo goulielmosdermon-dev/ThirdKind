@@ -431,7 +431,7 @@ function MobileGraph({
       <g className="dyania-graph-label" style={{ ['--d' as string]: '1.1s' }}>
         <rect
           x={62}
-          y={244}
+          y={300}
           width={164}
           height={36}
           rx={8}
@@ -439,12 +439,12 @@ function MobileGraph({
           stroke="currentColor"
           strokeWidth={2}
         />
-        <text x={144} y={268} textAnchor="middle" className="dyania-graph-big">
+        <text x={144} y={324} textAnchor="middle" className="dyania-graph-big">
           Communication
         </text>
         <text
           x={144}
-          y={306}
+          y={362}
           textAnchor="middle"
           className="dyania-graph-caps dyania-graph-dim"
         >

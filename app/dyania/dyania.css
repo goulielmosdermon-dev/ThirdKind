@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   min-height: 0;
-  padding-block: 4rem;
+  padding: 10rem var(--collab-gutter) 4rem;
 }
 
 .dyania .collab-proposal-plain {

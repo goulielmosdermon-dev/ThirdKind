@@ -407,11 +407,11 @@
     --parts-column: calc(100vw - 2 * var(--collab-gutter));
   }
 
-  /* Phones: text in the top half, its image in the bottom half. */
+  /* Phones: text at the top of the screen, its image in the bottom half. */
   .dyania .dyania-parts-slide {
     inset: 0 0 50% 0;
-    justify-content: flex-end;
-    padding-bottom: 1.5rem;
+    justify-content: flex-start;
+    padding-top: var(--dyania-section-padding);
   }
 
   .dyania .dyania-parts-media {

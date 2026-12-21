@@ -12,17 +12,8 @@
 }
 
 .dyania .collab-header {
-  height: auto;
-  aspect-ratio: 1920 / 768;
-}
-
-/* Phones: the header's wide strip would be a sliver, so it gets height and
-   the GIF crops to fill it. */
-@media (max-width: 760px) {
-  .dyania .collab-header {
-    aspect-ratio: auto;
-    height: 72svh;
-  }
+  height: 100vh;
+  height: 100svh;
 }
 
 .dyania .collab-hero-image {
@@ -48,7 +39,8 @@
   color: #f2f4f7;
   display: flex;
   align-items: center;
-  min-height: 90svh;
+  min-height: 0;
+  padding-block: 4rem;
 }
 
 .dyania .collab-proposal-plain {

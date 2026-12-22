@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 
 import { Reveal, type RevealState } from '../2000/Reveal';
 import { FingerprintIcon } from './FingerprintIcon';
+import { SlideArrows } from './SlideArrows';
 import { usePinnedSteps } from './usePinnedSteps';
 
 // Pinned like the five parts. WHY stays in view on the left while the
@@ -22,7 +23,8 @@ export function WhySection({
 }) {
   const count = sentences.length;
   const steps = count + SHOW;
-  const { track, step, entered } = usePinnedSteps<HTMLElement>(steps);
+  const { track, step, entered, goTo } = usePinnedSteps<HTMLElement>(steps);
+  const goToSlide = (index: number) => goTo(index + SHOW + 0.5);
 
   const shown = entered
     ? Math.min(count - 1, Math.max(0, Math.floor(step - SHOW)))
@@ -103,6 +105,12 @@ export function WhySection({
               </div>
             ))}
           </div>
+          <SlideArrows
+            index={shown}
+            count={count}
+            onGo={goToSlide}
+            label="Why, sentence by sentence"
+          />
         </div>
       </div>
     </section>

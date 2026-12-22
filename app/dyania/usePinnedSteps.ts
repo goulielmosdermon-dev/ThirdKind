@@ -67,5 +67,18 @@ export function usePinnedSteps<T extends HTMLElement>(steps: number) {
     };
   }, [steps]);
 
-  return { track, step, entered };
+  // Scrolls the page so the step lands on `to`; the glide then plays the
+  // change exactly as scrolling there by hand would.
+  const goTo = (to: number) => {
+    const element = track.current;
+    if (!element) return;
+    const { top, height } = element.getBoundingClientRect();
+    const range = height - window.innerHeight;
+    if (range <= 0) return;
+    const y = window.scrollY + top + clamp(to / steps) * range;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' });
+  };
+
+  return { track, step, entered, goTo };
 }

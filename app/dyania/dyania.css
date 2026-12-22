@@ -775,3 +775,73 @@ html.dyania-cursor * {
     stroke-width: 4.5;
   }
 }
+
+/* Large previous / next arrows under the Why copy and the five parts. */
+.dyania .dyania-arrows {
+  display: flex;
+  gap: clamp(20px, 2.4vw, 36px);
+  margin-top: clamp(28px, 4vw, 56px);
+}
+
+.dyania .dyania-arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 7.5vw, 128px);
+  height: clamp(40px, 3.6vw, 60px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: currentColor;
+  cursor: pointer;
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dyania .dyania-arrow svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dyania .dyania-arrow:hover:not(:disabled) {
+  transform: translateX(6px);
+}
+
+.dyania .dyania-arrow:first-child:hover:not(:disabled) {
+  transform: translateX(-6px);
+}
+
+.dyania .dyania-arrow:disabled {
+  opacity: 0.22;
+  cursor: default;
+}
+
+.dyania .dyania-arrow:focus-visible {
+  outline: 2px solid #7cc4ff;
+  outline-offset: 6px;
+}
+
+/* The part slides are stacked over each other, so the arrows sit once in
+   the frame, under the text column. */
+.dyania .dyania-parts-arrows {
+  position: absolute;
+  left: var(--collab-gutter);
+  bottom: var(--dyania-section-padding);
+  margin: 0;
+  z-index: 2;
+}
+
+@media (max-width: 760px) {
+  .dyania .dyania-parts-arrows {
+    bottom: 1.5rem;
+  }
+
+  .dyania .dyania-parts-media {
+    padding-bottom: 5rem;
+  }
+
+  .dyania .dyania-parts-media img {
+    max-height: calc(50svh - 6rem);
+  }
+}

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import type { CSSProperties } from 'react';
 
 import { Reveal, type RevealState } from '../2000/Reveal';
+import { SlideArrows } from './SlideArrows';
 import { usePinnedSteps } from './usePinnedSteps';
 
 export type Part = {
@@ -24,7 +25,8 @@ export function PartsSlider({ parts }: { parts: Part[] }) {
   const count = parts.length;
   // Each part gets one full step, the last one included.
   const steps = count + SHOW;
-  const { track, step, entered } = usePinnedSteps<HTMLElement>(steps);
+  const { track, step, entered, goTo } = usePinnedSteps<HTMLElement>(steps);
+  const goToSlide = (index: number) => goTo(index + SHOW + 0.5);
 
   const shown = entered
     ? Math.min(count - 1, Math.max(0, Math.floor(step - SHOW)))
@@ -82,6 +84,14 @@ export function PartsSlider({ parts }: { parts: Part[] }) {
             />
           </div>
         ))}
+
+        <SlideArrows
+          index={shown}
+          count={count}
+          onGo={goToSlide}
+          label="The five parts"
+          className="dyania-parts-arrows"
+        />
       </div>
     </section>
   );

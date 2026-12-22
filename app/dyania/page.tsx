@@ -141,9 +141,10 @@ export default function Page() {
                   </a>
                 </h2>
                 <p className="collab-copy">
-                  We help you communicate effectively to the right audiences, in
-                  order to build trust, increase customer lifetime value,
-                  customer conversion, and be top of mind in your market.
+                  We help extraordinary companies communicate effectively to the
+                  right audiences, in order to build trust, increase customer
+                  lifetime value, customer conversion, and be top of mind in
+                  their market.
                 </p>
               </div>
               <ReferenceStrip

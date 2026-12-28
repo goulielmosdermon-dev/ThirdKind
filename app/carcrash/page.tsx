@@ -116,6 +116,14 @@ export default function CarCrashPage() {
                 simulation took too long to run. I’d love to hear how you’d
                 approach getting that movement to feel natural.
               </p>
+              <p className="mt-3">
+                My only concern is how the fabric will look up close. I’m
+                planning close-ups of both airbags, and the meshes in your
+                simulations look a little low-poly to me. How would you suggest
+                getting the finer folds and creases to show as the bags inflate?
+                Would I need to subdivide the meshes in Blender and sculpt in
+                some of that detail, or could you build it into the simulation?
+              </p>
             </div>
             <div>
               <h2 className="mb-2 font-sans font-semibold text-white">Glass</h2>

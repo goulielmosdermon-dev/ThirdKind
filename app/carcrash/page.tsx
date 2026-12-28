@@ -138,8 +138,9 @@ export default function CarCrashPage() {
               </h2>
               <p>
                 Could you walk me through how you usually work? What files would
-                you need from me to get started, and what would you send back
-                once the simulations are ready?
+                you need from me to get started? What file format do you need
+                for the 3D models? What would you send back once the simulations
+                are ready?
               </p>
               <p className="mt-3">
                 For the front airbag, I could send you just the steering wheel

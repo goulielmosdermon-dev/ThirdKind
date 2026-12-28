@@ -142,6 +142,11 @@ export default function CarCrashPage() {
                 once the simulations are ready?
               </p>
               <p className="mt-3">
+                For the front airbag, I could send you just the steering wheel
+                model if that makes things easier. Would that give you enough to
+                work with, or would you need more of the car interior?
+              </p>
+              <p className="mt-3">
                 I’d like to move the camera, try different angles and reframe
                 each shot in Blender without having to run the simulations
                 again.
